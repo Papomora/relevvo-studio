@@ -1,0 +1,43 @@
+{
+  "economia_monedas_victoria_normal": 50,
+  "economia_monedas_victoria_dificil": 75,
+  "economia_monedas_victoria_super_dificil": 100,
+  "economia_monedas_por_mov_sobrante": 2,
+  "economia_monedas_max_bono_movs": 20,
+  "economia_bono_afinidad_pct_por_nivel": 2,
+  "economia_multiplicador_precios": 1.0,
+
+  "vidas_max": 5,
+  "vidas_recarga_minutos": 30,
+
+  "afinidad_por_nivel_ganado": 10,
+  "afinidad_estilo_gustado": 25,
+  "afinidad_legendario": 40,
+  "afinidad_pedido_diario": 60,
+  "afinidad_set_completo": 150,
+  "afinidad_curva": [100, 250, 450, 700, 1000, 1400, 1900, 2500, 3200, 4000],
+  "afinidad_nivel_epicas": 3,
+  "afinidad_nivel_legendarias": 7,
+
+  "racha_premios_ciclo": [50, 75, 100, "potenciador", 150, 200, "cofre_objeto_raro"],
+  "racha_ventana_salvar_horas": 48,
+  "racha_salvar_con_anuncio_por_semana": 1,
+  "racha_protectores_max": 2,
+  "racha_victorias_potenciadores": ["cohete", "bomba", "brocha_arcoiris"],
+
+  "anuncios_x2_por_dia": 10,
+  "anuncios_movimientos_por_dia": 5,
+  "anuncios_movimientos_extra": 5,
+  "anuncios_vidas_por_dia": 3,
+  "anuncios_cofre_por_dia": 2,
+  "anuncios_ruleta_por_dia": 1,
+  "anuncios_intersticial_activo": false,
+  "anuncios_intersticial_desde_nivel": 30,
+  "anuncios_intersticial_cada_niveles": 4,
+  "anuncios_intersticial_cada_segundos": 240,
+
+  "notificacion_racha_activa": true,
+  "liveops_calendario": [],
+  "funcion_album_activo": true,
+  "funcion_desafio_diario_activo": false
+}

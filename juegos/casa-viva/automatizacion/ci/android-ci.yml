@@ -1,0 +1,146 @@
+# CI/CD de Casa Viva. Copiar a .github/workflows/android-ci.yml en el repo del juego.
+#
+# Secretos necesarios (Settings → Secrets and variables → Actions):
+#   UNITY_LICENSE, UNITY_EMAIL, UNITY_PASSWORD     licencia de Unity (ver docs de GameCI)
+#   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASS,
+#   ANDROID_KEYALIAS_NAME, ANDROID_KEYALIAS_PASS    llave de subida (upload key)
+#   GOOGLE_SERVICES_JSON                           google-services.json de Firebase (contenido)
+#   PLAY_SERVICE_ACCOUNT_JSON                      cuenta de servicio con acceso a Play Console
+name: android-ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * *"   # simulación nocturna de niveles
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  datos:
+    name: Validar catálogo, niveles y Remote Config
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: El catálogo generado está al día
+        run: |
+          python3 herramientas/generar_catalogo.py
+          git diff --exit-code datos/catalogo.json datos/catalogo.csv
+      # Cambiar a --estricto cuando exista el bot simulador (Fase 1).
+      - run: python3 herramientas/validar_datos.py
+
+  reglas-firestore:
+    name: Pruebas de reglas de Firestore
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('firebase/package.json') != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - working-directory: firebase
+        run: |
+          npm ci
+          npx firebase-tools emulators:exec --only firestore "npm test"
+
+  pruebas-unity:
+    name: Pruebas EditMode y PlayMode
+    runs-on: ubuntu-latest
+    needs: datos
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/cache@v4
+        with:
+          path: unity/Library
+          key: Library-tests-${{ hashFiles('unity/Assets/**', 'unity/Packages/**', 'unity/ProjectSettings/**') }}
+          restore-keys: Library-tests-
+      - uses: game-ci/unity-test-runner@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: unity
+          testMode: all
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+
+  simulacion-niveles:
+    name: Bot simulador de niveles
+    runs-on: ubuntu-latest
+    needs: datos
+    if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      # El bot compila Match3/Logica (C# puro) como biblioteca .NET, sin Unity.
+      - run: dotnet run --project herramientas/bot -- --niveles datos/niveles --partidas 2000 --reporte reporte-niveles.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reporte-niveles
+          path: reporte-niveles.md
+
+  build-android:
+    name: Build AAB
+    runs-on: ubuntu-latest
+    needs: pruebas-unity
+    if: ${{ github.event_name != 'schedule' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/cache@v4
+        with:
+          path: unity/Library
+          key: Library-android-${{ hashFiles('unity/Assets/**', 'unity/Packages/**', 'unity/ProjectSettings/**') }}
+          restore-keys: Library-android-
+      - name: Configuración de Firebase
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: printf '%s' "$GOOGLE_SERVICES_JSON" > unity/Assets/google-services.json
+      - uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: unity
+          targetPlatform: Android
+          androidExportType: androidAppBundle
+          versioning: Semantic
+          androidKeystoreName: casaviva-upload.keystore
+          androidKeystoreBase64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          androidKeystorePass: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          androidKeyaliasName: ${{ secrets.ANDROID_KEYALIAS_NAME }}
+          androidKeyaliasPass: ${{ secrets.ANDROID_KEYALIAS_PASS }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: casaviva-aab
+          path: build/Android/*.aab
+
+  subir-prueba-interna:
+    name: Subir a prueba interna de Google Play
+    runs-on: ubuntu-latest
+    needs: build-android
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: casaviva-aab
+      - uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.relevvo.casaviva
+          releaseFiles: "*.aab"
+          track: internal
+          status: completed

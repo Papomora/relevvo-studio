@@ -1,0 +1,32 @@
+{
+  "id": 1,
+  "capitulo": "sala",
+  "dificultad": "normal",
+  "movimientos": 25,
+  "colores": 4,
+  "semilla": 1001,
+  "leyenda": {
+    ".": "celda normal",
+    "#": "sin celda",
+    "P": "polvo (1 golpe)",
+    "C": "caja (1 golpe)"
+  },
+  "tablero": [
+    "##.....##",
+    "#.......#",
+    ".........",
+    "...PPP...",
+    "...PPP...",
+    ".........",
+    "#.......#",
+    "##.....##"
+  ],
+  "generadores": "fila_superior",
+  "objetivos": [
+    { "tipo": "recolectar", "color": "rojo", "cantidad": 18 },
+    { "tipo": "limpiar_polvo", "cantidad": 6 }
+  ],
+  "tutorial": "combinar_3",
+  "recompensa": { "monedas": 50, "estrellas": 1, "afinidad": { "lucia": 10 } },
+  "metricas_bot": null
+}
