@@ -192,6 +192,29 @@ img{max-width:100%}html{-webkit-text-size-adjust:100%}.cp{scroll-margin-top:64px
 .cp-res span{font-size:13px;color:var(--mute)}
 .cp-res div:last-child b{color:var(--red)}
 @media(prefers-reduced-motion:reduce){.nd,.fl .e{transition:none}}
+.jg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.jc{background:var(--soft);border-radius:14px;padding:0 16px 16px;overflow:hidden}
+.jc .k{display:block;height:5px;margin:0 -16px 12px}
+.jc .dt{font:600 13px Inter,sans-serif;color:var(--mute)}
+.jc h4{margin:4px 0 6px;font:800 italic 16px/1.15 Montserrat,sans-serif;letter-spacing:-.01em}
+.jc p{margin:0;font-size:14.5px;color:var(--mute)}
+.jc .tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.jc .tg span{font:600 12px Inter,sans-serif;border-radius:99px;padding:2px 10px;background:var(--bg);border:1px solid var(--line)}
+.cp-f .legend{margin-left:auto}
+.jcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0 0 18px}
+.jcal .wd{font-size:12px;color:var(--mute);text-align:center}
+.jd{position:relative;aspect-ratio:5/4;border-radius:10px;background:var(--soft);padding:6px 7px;overflow:hidden;color:inherit;text-decoration:none;display:block;min-height:0}
+.jd.empty{background:transparent}
+.jd .n{font:800 clamp(12px,1.5vw,16px)/1 Montserrat,sans-serif;color:var(--mute)}
+.jd.has{background:var(--bg);border:1.5px solid var(--line);cursor:pointer;transition:transform .15s,opacity .2s}
+.jd.has:hover{transform:translateY(-2px)}
+.jd.has .n{color:var(--ink)}
+.jd .t{display:block;margin-top:4px;font-size:12px;line-height:1.2;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.jd .k{position:absolute;left:0;right:0;bottom:0;height:5px}
+.jd.off{opacity:.25}
+@media(max-width:700px){.jd .t{display:none}.jd{aspect-ratio:1/1;padding:5px}.jcal{gap:3px}}
+.jc{scroll-margin-top:90px}
+.jc.flash{outline:3px solid var(--ink);outline-offset:2px}
 </style></head><body>
 
 <div class="band"><div class="wrap">
@@ -199,7 +222,7 @@ img{max-width:100%}html{-webkit-text-size-adjust:100%}.cp{scroll-margin-top:64px
     <h1>Parrilla Crussó · diciembre 2026<span>Calendario orgánico para revisión de Robinson Rojas</span></h1>
     <div class="stats" id="stats"></div>
   </div>
-  <p class="draft"><b>Boceto por aprobar.</b> Imágenes, textos, precios y fechas pueden cambiar en el diseño final. Toca un día del calendario para ver la pieza; toca cualquier imagen para verla en grande. Los videos de los reels se envían aparte; aquí van sus portadas. <a href="#campana" style="color:var(--red);font-weight:600">Campaña del 15 dic al 20 ene ↓</a></p>
+  <p class="draft"><b>Boceto por aprobar.</b> Imágenes, textos, precios y fechas pueden cambiar en el diseño final. Toca un día del calendario para ver la pieza; toca cualquier imagen para verla en grande. Los videos de los reels se envían aparte; aquí van sus portadas. <a href="#campana" style="color:var(--red);font-weight:600">Campaña 15 dic al 20 ene y piezas de enero ↓</a></p>
   <div class="tabs" role="group" aria-label="Vista">
     <button id="tCal" aria-pressed="true">Calendario</button>
     <button id="tFeed" aria-pressed="false">Así se ve el feed</button>
@@ -229,12 +252,12 @@ img{max-width:100%}html{-webkit-text-size-adjust:100%}.cp{scroll-margin-top:64px
 
 <div class="band cp" id="campana" style="padding-top:0"><div class="wrap">
   <h2>Campaña · rifa de la silla S100 · 15 dic al 20 ene</h2>
-  <p class="draft"><b>Boceto por aprobar.</b> Una silla S100 (valor $1.700.000), un solo sorteo y dos caminos para entrar. Toca los pasos del diagrama para ver qué es cada uno, por qué está y qué pieza lo acompaña. Las reglas de opciones son una propuesta.</p>
+  <p class="draft"><b>Boceto por aprobar.</b> Dos caminos para llegar a la apertura de Gran Estación: seguirnos y registrarse para el 10% de descuento, o comprar un bono y entrar a la rifa de la silla S100 (valor $1.700.000). Toca los pasos del diagrama para ver qué es cada uno, por qué está y qué pieza lo acompaña.</p>
   <div class="cp-why">
-    <div><h4>Por qué</h4><p>Pasada la Navidad baja el motivo de regalo. Un premio claro mantiene a la gente mirando la marca hasta el 20 de enero, justo antes de la apertura de Gran Estación.</p></div>
-    <div><h4>Para qué</h4><ul><li><b>Vender bonos</b> de regalo en la web</li><li><b>Sumar seguidores</b> en @tiendacrusso</li><li><b>Llevar gente a las sedes</b> y armar una base propia para la apertura</li></ul></div>
-    <div><h4>Cómo se gana</h4><p>Un solo premio y un solo sorteo. Cada camino, el bono o el Pasaporte, suma opciones al mismo sorteo.</p></div>
-    <div><h4>Falta definir</h4><ul><li>Fecha de apertura de Gran Estación</li><li>Presupuesto de pauta</li><li>Costo real de la S100</li><li>Línea de base: seguidores y bonos</li><li>Quién atiende el QR en cada sede</li></ul></div>
+    <div><h4>Por qué</h4><p>Pasada la Navidad baja el motivo de regalo y Gran Estación está por abrir. Un premio claro y un 10% de apertura dan dos razones para seguir a la marca hasta el 20 de enero.</p></div>
+    <div><h4>Para qué</h4><ul><li><b>Sumar seguidores</b> y una base de datos propia</li><li><b>Vender bonos</b> de regalo en la web</li><li><b>Llevar gente a Gran Estación</b> el día de la apertura</li></ul></div>
+    <div><h4>Cómo se participa</h4><p><b>Camino A:</b> seguir y registrarse da 10% al abrir la tienda. <b>Camino B:</b> comprar un bono da opciones en la rifa de la S100. Quien compra y además se registra, suma el 10%.</p></div>
+    <div><h4>Falta definir</h4><ul><li>Fecha de apertura de Gran Estación y del sorteo</li><li>Cómo se canjea el 10%: alcance, tope y vigencia</li><li>Presupuesto de pauta</li><li>Costo real de la S100</li><li>Línea de base: seguidores y bonos</li></ul></div>
   </div>
 
   <h3>Cuándo pasa cada cosa</h3>
@@ -244,21 +267,33 @@ img{max-width:100%}html{-webkit-text-size-adjust:100%}.cp{scroll-margin-top:64px
   <h3>Cómo participa una persona</h3>
   <div class="cp-f" id="cpF" role="group" aria-label="Qué camino ver">
     <button data-m="all" aria-pressed="true">Los dos caminos</button>
-    <button data-m="a" aria-pressed="false">Modelo A · Compra un bono</button>
-    <button data-m="b" aria-pressed="false">Modelo B · Pasaporte Gran Estación</button>
+    <button data-m="a" aria-pressed="false">Camino A · Sígueme y regístrate</button>
+    <button data-m="b" aria-pressed="false">Camino B · Compra un bono</button>
   </div>
   <div class="fl" id="fl"></div>
   <div class="cp-dt" id="cpDt" aria-live="polite"></div>
 
   <div class="cp-sim">
-    <h4>Cuántas opciones tendría una persona <em>(regla propuesta, por confirmar)</em></h4>
+    <h4>Qué recibe una persona <em>(regla propuesta, por confirmar)</em></h4>
     <label for="sr">Bono comprado <output id="sv"></output></label>
     <input type="range" id="sr" min="0" max="3000000" step="100000" value="500000">
-    <label><input type="checkbox" id="sb"> Visitó un showroom y se registró</label>
-    <label><input type="checkbox" id="sc" disabled> Fue acompañada</label>
-    <div class="cp-res"><div><b id="so1">0</b><span>por el bono</span></div><div><b id="so2">0</b><span>por el Pasaporte</span></div><div><b id="so3">0</b><span>opciones en total</span></div></div>
-    <p class="msg" style="margin:0;font-size:13px;color:var(--mute)">Propuesta: 1 opción desde $100.000 y 1 más por cada $500.000 adicionales, hasta 10 por el bono. Pasaporte: 1 por registro y 1 más si va acompañada.</p>
+    <label><input type="checkbox" id="sb" checked> Sigue a @tiendacrusso y se registra</label>
+    <div class="cp-res"><div><b id="so1">Sí</b><span>10% al abrir Gran Estación</span></div><div><b id="so2">0</b><span>opciones en la rifa de la S100</span></div></div>
+    <p class="msg" style="margin:0;font-size:13px;color:var(--mute)">Propuesta: 1 opción desde $100.000 y 1 más por cada $500.000 adicionales, hasta 10. El 10% es para quien se registra, compre o no un bono.</p>
   </div>
+
+  <h2 style="margin-top:44px" id="enero">Enero 2027 · 12 piezas orgánicas propuestas</h2>
+  <p class="draft">Ideas para sumar a la parrilla de diciembre, repartidas del 1 al 31 de enero. Incluyen sillas y regreso a clases, y las de la campaña van hasta el 20. Las tiendas cierran el 1 y el 2 de enero y el lunes 11 es festivo. Toca un día del calendario para ir a su pieza.</p>
+  <div class="cp-f" id="jF" role="group" aria-label="Filtrar piezas de enero">
+    <button data-c="all" aria-pressed="true">Todas</button>
+    <button data-c="a" aria-pressed="false">Camino A</button>
+    <button data-c="b" aria-pressed="false">Camino B</button>
+    <button data-c="silla" aria-pressed="false">Sillas</button>
+    <button data-c="clases" aria-pressed="false">Regreso a clases</button>
+    <span class="legend"><span><i class="k-venta"></i>Venta</span><span><i class="k-consideracion"></i>Consideración</span><span><i class="k-alcance"></i>Alcance</span></span>
+  </div>
+  <div class="jcal" id="jcal" role="group" aria-label="Calendario de enero 2027"></div>
+  <div class="jg" id="jg"></div>
   <div class="cm" data-day="campana" style="margin-top:22px"></div>
 </div></div>
 
@@ -300,7 +335,7 @@ const LAMP=[10,12,14,16,18,20,22,24,26,28],LINK="https://crusso.com.co/collectio
 const PROG={14:"Lun 14 dic · 9:15 a. m.",18:"Vie 18 dic · post 9:40 a. m. · historia 9:55 a. m.",21:"Lun 21 dic · 10:00 a. m. (reel con portada)",22:"Mar 22 dic · carrusel 9:20 a. m. · historia 9:35 a. m.",24:"Jue 24 dic · post 9:00 a. m. · historia 9:10 a. m.",30:"Mié 30 dic · post 9:45 a. m. · historia 10:00 a. m."};
 const RL={venta:"Venta",consideracion:"Consideración",alcance:"Alcance"},CL={venta:"var(--red)",consideracion:"var(--green)",alcance:"#8a918d"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const src=id=>`img/${id.replace(":","-")}.jpg?v=42`;
+const src=id=>`/crusso/parrilladecontenido/img/${id.replace(":","-")}.jpg?v=42`;
 const img=(id,lazy=1)=>`<img alt="" ${lazy?'loading="lazy"':''} src="${src(id)}">`;
 const by={};P.forEach(p=>by[p.d]=p);
 const pend=P.filter(p=>!p.ok).length;
@@ -366,31 +401,31 @@ const chips=document.getElementById("chips");
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;const d=en.target.id.slice(1);chips.querySelectorAll("a").forEach(a=>{const on=a.dataset.chip===d;a.setAttribute("aria-current",on);if(on)chips.scrollTo({left:a.offsetLeft-chips.clientWidth/2+a.offsetWidth/2,behavior:"smooth"});});});},{rootMargin:"-30% 0px -60% 0px"});
 document.querySelectorAll(".card").forEach(c=>io.observe(c));
 
-// Campaña: diagrama de flujo interactivo
+// Campaña: diagrama de flujo interactivo + piezas de enero
 {
 const RED="var(--red)",GRN="var(--green)",INK="var(--ink)";
 const PH=[
- ["nav","Navidad","15 al 25 dic",11,"Modelo A",RED,"Los bonos ya están en la web y es temporada de regalo. Todas las piezas invitan a comprar un bono y seguir a @tiendacrusso. El Pasaporte funciona en las sedes."],
- ["fin","Cierre de año","26 dic al 2 ene",8,"Modelo A",RED,"Regalos tardíos y bonos para estrenar en enero. Las tiendas cierran el 1 y el 2 de enero, así que el Pasaporte se pausa esos días."],
- ["reg","Regreso","3 al 14 ene",12,"Modelo B",GRN,"Las tiendas reabren el 3 de enero. El mensaje pasa a estrenar silla para el regreso a la oficina y al estudio, y el Pasaporte toma el protagonismo. Si Gran Estación ya abrió, entra al Pasaporte."],
- ["ult","Última llamada","15 al 19 ene",5,"Los dos",INK,"Cuenta regresiva, repost de quienes participan y anuncio del live. El 19 cierran la compra de bonos y el registro."],
- ["sor","Sorteo","20 ene",1,"Los dos",INK,"Live en Instagram con el sorteo único. El 21 se publica la ganadora."]
+ ["nav","Navidad","15 al 25 dic",11,"Camino B",RED,"Los bonos ya están en la web y es temporada de regalo, así que la rifa de la S100 empuja la compra. En paralelo, cada pieza invita a seguir a @tiendacrusso y registrarse para el 10%."],
+ ["fin","Cierre de año","26 dic al 2 ene",8,"Camino B",RED,"Bonos para estrenar en enero. Las tiendas cierran el 1 y el 2 de enero."],
+ ["reg","Regreso","3 al 14 ene",12,"Camino A",GRN,"Las tiendas reabren el 3 de enero y Gran Estación se acerca. El mensaje pasa a seguir y registrarse para el 10%, y el contenido orgánico de enero lo acompaña."],
+ ["ult","Última llamada","15 al 19 ene",5,"Los dos",INK,"Cuenta regresiva, repost de quienes participan y recordatorio: registrarse para el 10% y comprar el bono antes de que cierre la rifa."],
+ ["sor","Cierre","20 ene",1,"Los dos",INK,"Cierra la campaña. El sorteo de la S100 se hace en Gran Estación, con fecha y lugar por confirmar junto con la apertura."]
 ];
 const ND=[
- ["entry","n","","Ve la campaña","Posts, stories, reels y pauta, del 15 dic al 20 ene",1,{q:"Toda pieza lleva la misma invitación: una silla S100 y dos formas de entrar.",p:"Una promesa clara, y cada persona elige su camino.",i:"Carruseles, stories y reels en @tiendacrusso, y pauta si hay presupuesto.",m:"Alcance, clics al enlace de bonos y escaneos del QR.",x:"Presupuesto de pauta."}],
- ["a1","a","Modelo A","Compra un bono","En crusso.com.co, desde $100.000",0,{q:"La persona compra un bono de regalo en la web.",p:"Es el camino de menos esfuerzo: la web ya vende bonos desde diciembre.",i:"Stories con enlace y un post que explique cómo participar.",m:"Bonos vendidos y valor total.",x:"Línea de base de ventas de bonos de diciembre."}],
- ["a2","a","Modelo A","Sigue a @tiendacrusso","Requisito para participar",0,{q:"Quien compra el bono también tiene que seguir la cuenta.",p:"Cada venta deja un seguidor, y esa audiencia es propia.",i:"Aviso en la página del bono y en la confirmación de compra.",m:"Seguidores nuevos frente a la línea de base del 14 de dic.",x:"Seguidores actuales de @tiendacrusso."}],
- ["a3","a","Modelo A","Gana opciones","1 desde $100.000, +1 por cada $500.000",0,{q:"Cada compra convierte en opciones para el sorteo.",p:"Quien compra más tiene más opciones, sin dejar fuera a quien compra el bono mínimo.",i:"Tabla de opciones en los términos y condiciones.",m:"Bonos por monto: cuántos compran el mínimo y cuántos suben.",x:"Regla propuesta: tope de 10 opciones por persona."}],
- ["b1","b","Modelo B · Pasaporte Gran Estación","Visita un showroom","Calle 109, Cra. 30 y Gran Estación al abrir",0,{q:"La persona va a una sede.",p:"En la tienda se decide la compra: probar la silla vale más que verla.",i:"Reel desde el showroom y story con ubicación de cada sede.",m:"Visitas por sede.",x:"Fecha de apertura de Gran Estación. Mientras tanto, funciona en dos sedes."}],
- ["b2","b","Modelo B · Pasaporte Gran Estación","Prueba una silla","Con el equipo de la tienda",0,{q:"Un asesor muestra la ergonomía y deja probar las sillas.",p:"Convierte la visita en una experiencia y no en solo un trámite.",i:"Cartel en tienda con el QR del Pasaporte.",m:"Personas que prueban frente a personas que se registran.",x:"Quién atiende el QR en cada sede."}],
- ["b3","b","Modelo B · Pasaporte Gran Estación","Se registra con QR","1 opción, +1 si va acompañada",0,{q:"Un formulario corto: nombre, celular, correo y que sigue la cuenta.",p:"Deja una base de datos propia para avisar de la apertura de Gran Estación.",i:"Formulario con aviso de tratamiento de datos personales y solo para mayores de edad.",m:"Registros por sede y acompañantes.",x:"Quién custodia la base de datos."}],
- ["draw","n","","Sorteo único","Live en Instagram · 20 ene",1,{q:"Todas las opciones, del bono y del Pasaporte, entran al mismo sorteo.",p:"En vivo se ve que el sorteo es transparente.",i:"Live en Instagram y recordatorio en stories el 19.",m:"Espectadores del live y alcance de la cuenta regresiva.",x:"Fecha final del sorteo y quién lo conduce."}],
- ["prize","n","","Gana la S100","Valor $1.700.000",1,{q:"La ganadora se anuncia el 21 de enero y recibe su silla.",p:"El premio es lo que la gente quiere ver y mostrar.",i:"Post y reel de anuncio, y entrega filmada con permiso.",m:"Alcance del anuncio.",x:"Entrega en tienda o en la inauguración de Gran Estación, según la fecha."}]
+ ["entry","n","","Ve la campaña","Posts, stories, reels y pauta, del 15 dic al 20 ene",1,{q:"Toda pieza lleva la misma invitación: dos caminos para llegar a la apertura de Gran Estación.",p:"Un mensaje claro, y cada persona elige: gratis (A) o comprando (B).",i:"Parrilla de diciembre y piezas orgánicas de enero; pauta si hay presupuesto.",m:"Alcance, clics a la web y registros.",x:"Presupuesto de pauta."}],
+ ["a1","a","Camino A","Sigue a @tiendacrusso","Gratis, sin compra",0,{q:"La persona sigue la cuenta de Instagram.",p:"Es la puerta más fácil: no cuesta nada y crece la audiencia propia antes de la apertura.",i:"Story y post con el botón de seguir; cartel con QR en las dos sedes.",m:"Seguidores nuevos frente a la línea de base.",x:"Seguidores actuales de @tiendacrusso."}],
+ ["a2","a","Camino A","Regístrate","Formulario: nombre, correo y celular",0,{q:"Deja sus datos en un formulario corto en la web.",p:"Sirve para avisarle de la apertura y entregarle el 10%.",i:"Formulario con aviso de tratamiento de datos, solo para mayores de edad.",m:"Registros por día y por origen.",x:"Dónde vive el formulario y quién custodia la base de datos."}],
+ ["a3","a","Camino A","Recibe el 10%","De descuento al abrir Gran Estación",0,{q:"Quien se registró recibe un 10% de descuento para comprar cuando abra la tienda.",p:"Es una razón concreta para ir a Gran Estación y comprar.",i:"Correo o mensaje con su código el día de la apertura.",m:"Códigos canjeados frente a registrados.",x:"Fecha de apertura; si el 10% aplica a toda la tienda, su tope y su vigencia."}],
+ ["b1","b","Camino B","Compra un bono","En crusso.com.co, desde $100.000",0,{q:"La persona compra un bono de regalo en la web.",p:"Es el camino que incentiva la compra: el bono se vende hoy y se canjea después.",i:"Stories con enlace y un post que explique cómo participar.",m:"Bonos vendidos y valor total.",x:"Línea de base de ventas de bonos de diciembre."}],
+ ["b2","b","Camino B","Entra a la rifa","Una silla S100 en Gran Estación",0,{q:"Cada bono da opciones para la rifa de la S100 (valor $1.700.000), que se hace en Gran Estación.",p:"El premio mueve a comprar, y a comprar más.",i:"Tabla de opciones en los términos y condiciones y un post de cómo suman.",m:"Bonos por monto: cuántos compran el mínimo y cuántos suben.",x:"Regla propuesta: 1 opción desde $100.000, +1 por cada $500.000, tope de 10. Fecha y lugar del sorteo."}],
+ ["b3","b","Camino B","Suma el 10%","Si además nos sigue y se registra",0,{q:"Quien compra un bono y también sigue y se registra, recibe igual el 10% al abrir.",p:"Mejor oferta para quien compra, sin dejar el 10% solo al camino A.",i:"Aviso en la confirmación de compra: sigue y regístrate para sumar el 10%.",m:"Compradores que también se registran.",x:"Si el 10% se combina con el uso del bono."}],
+ ["draw","n","","Gran Estación","Apertura, sorteo y 10%",1,{q:"Aquí confluyen los dos caminos: se canjea el 10% y se sortea la S100.",p:"Une la campaña con la apertura del local nuevo.",i:"Reel de apertura, live del sorteo y anuncio de la ganadora.",m:"Visitas, canjes del 10% y espectadores del live.",x:"Fecha de apertura y del sorteo (propuesta: 20 ene)."}],
+ ["prize","n","","Para Crussó","Seguidores, base de datos y bonos",1,{q:"Cada camino deja algo medible.",p:"El A deja audiencia y datos propios; el B deja ventas adelantadas.",i:"Reporte al cierre de la campaña.",m:"Seguidores, registros, bonos vendidos y códigos canjeados.",x:"Metas: falta la línea de base."}]
 ];
 const E=[["entry","a1","a"],["entry","b1","b"],["a1","a2","a"],["a2","a3","a"],["a3","draw","a"],["b1","b2","b"],["b2","b3","b"],["b3","draw","b"],["draw","prize","n"]];
 const $=id=>document.getElementById(id),fl=$("fl"),col={a:RED,b:GRN,n:INK};
 let mode="all",sel="entry";
-const M=(c,id)=>`<marker id="ar-${c}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${c==="a"?"var(--red)":c==="b"?"var(--green)":"var(--mute)"}"/></marker>`;
+const M=c=>`<marker id="ar-${c}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${c==="a"?"var(--red)":c==="b"?"var(--green)":"var(--mute)"}"/></marker>`;
 fl.innerHTML=`<svg aria-hidden="true"><defs>${M("a")+M("b")+M("n")}</defs><g id="eg"></g></svg>`+ND.map(n=>`<button type="button" class="nd${n[5]?" big":""}" id="n-${n[0]}" data-id="${n[0]}" data-m="${n[1]}" style="--c:${col[n[1]]}" aria-pressed="false">${n[2]?`<small>${n[2]}</small>`:""}<b>${n[3]}</b><span>${n[4]}</span></button>`).join("");
 const mq=matchMedia("(min-width:1180px)");
 function route(){
@@ -420,11 +455,39 @@ function ph(id){const p=PH.find(x=>x[0]===id);tl.querySelectorAll("button").forE
 tl.addEventListener("click",e=>{const b=e.target.closest("button");if(b)ph(b.dataset.i);});
 // simulador
 const cop=v=>"$"+v.toLocaleString("es-CO");
-function sim(){const v=+$("sr").value,vis=$("sb").checked;$("sc").disabled=!vis;if(!vis)$("sc").checked=false;
- const a=v>=100000?Math.min(10,1+Math.floor((v-100000)/500000)):0,b=vis?1+($("sc").checked?1:0):0;
- $("sv").textContent=v?cop(v):"ninguno";$("so1").textContent=a;$("so2").textContent=b;$("so3").textContent=a+b;}
-["sr","sb","sc"].forEach(i=>$(i).addEventListener("input",sim));
-ph("nav");sel="entry";dim();detail();sim();
+function sim(){const v=+$("sr").value;
+ const a=v>=100000?Math.min(10,1+Math.floor((v-100000)/500000)):0;
+ $("sv").textContent=v?cop(v):"ninguno";$("so1").textContent=$("sb").checked?"Sí":"No";$("so2").textContent=a;}
+["sr","sb"].forEach(i=>$(i).addEventListener("input",sim));
+// enero
+const J=[
+ ["Vie 1 ene","Post","Feliz 2027","Saludo de año nuevo con una invitación: sigue a @tiendacrusso y regístrate para el 10% al abrir Gran Estación.","a","alcance",0,""],
+ ["Mar 5 ene","Carrusel de 5","5 señales de que tu silla ya no te sirve","Contenido útil sobre dolor de espalda y postura, con las sillas de la marca como salida. Cierra invitando a seguir y registrarse.","a","consideracion",0,"silla"],
+ ["Jue 7 ene","Reel","Por qué rifamos una S100","Presenta la silla S100 y el premio de $1.700.000. Muestra cómo se entra con un bono.","b","venta",0,"silla"],
+ ["Sáb 9 ene","Carrusel de 5","Qué hace ergonómica a la S100","Altura, lumbar, brazos y malla explicados sobre la S100. Cierra con la rifa.","b","consideracion",0,"silla"],
+ ["Mar 12 ene","Post","Dos caminos para llegar a Gran Estación","Infografía simple: A, seguir y registrarse; B, comprar un bono. Fija la idea de los dos caminos.","ab","alcance",0,""],
+ ["Jue 14 ene","Carrusel de 5","Regreso a clases: cómo sentarte para estudiar","Altura de la silla, pies apoyados y pantalla a la altura de los ojos, para quien vuelve a estudiar.","ab","consideracion",0,"clases"],
+ ["Vie 15 ene","Carrusel de 5","Quedan 5 días: así suman tus opciones","Tabla de opciones de la rifa y recordatorio del bono desde $100.000.","b","venta",0,""],
+ ["Dom 17 ene","Reel","Tu escritorio de regreso a clases en 3 pasos","Silla, pantalla y luz en tres pasos rápidos. Una pieza para guardar y compartir.","ab","alcance",0,"clases"],
+ ["Mar 19 ene","Carrusel de 3","Última llamada","Hoy cierra la compra de bonos para entrar a la rifa y el registro para el 10%.","ab","venta",0,""],
+ ["Mié 20 ene","Live","Sorteo de la S100","Sorteo en vivo en Gran Estación. Fecha y lugar por confirmar con la apertura.","ab","alcance",1,"silla"],
+ ["Jue 21 ene","Post y reel","Anuncio de la ganadora","Entrega de la silla o fecha de entrega, filmada con permiso.","ab","alcance",1,""],
+ ["Jue 28 ene","Reel","Star, Libernova o Ballet: cuál es la tuya","Las sillas de la marca frente a frente: malla, reclinable y la Ballet roja. Cierra enero con producto.","m","venta",0,"silla"]
+];
+const TG={a:"Camino A",b:"Camino B",ab:"Los dos caminos",m:"Producto"},TH={silla:"Sillas",clases:"Regreso a clases"},num=j=>+j[0].match(/\d+/)[0];
+const byDay={};J.forEach(j=>byDay[num(j)]=j);
+const WD=["L","M","M","J","V","S","D"];
+let jc=WD.map(w=>`<div class="wd">${w}</div>`).join("");
+for(let i=0;i<4;i++)jc+='<div class="jd empty"></div>';
+for(let d=1;d<=31;d++){const j=byDay[d];jc+=j?`<a class="jd has" href="#j${d}" data-d="${d}"><span class="n">${d}</span><span class="t">${j[2]}</span><i class="k k-${j[5]}"></i></a>`:`<div class="jd"><span class="n">${d}</span></div>`;}
+$("jcal").innerHTML=jc;
+const hit=c=>j=>c==="all"||(c==="silla"||c==="clases"?j[7]===c:j[4].includes(c));
+function jr(c){const ok=hit(c);
+ $("jg").innerHTML=J.filter(ok).map(j=>`<article class="jc" id="j${num(j)}"><i class="k k-${j[5]}"></i><div class="dt">${j[0]} · ${j[1]}</div><h4>${j[2]}</h4><p>${j[3]}</p><div class="tg"><span>${TG[j[4]]}</span>${j[7]?`<span>${TH[j[7]]}</span>`:""}${j[6]?"<span>Por confirmar</span>":""}</div></article>`).join("");
+ $("jcal").querySelectorAll(".jd.has").forEach(a=>a.classList.toggle("off",!ok(byDay[+a.dataset.d])));}
+$("jF").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("jF").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));jr(b.dataset.c);});
+$("jcal").addEventListener("click",e=>{const a=e.target.closest("a.jd");if(!a)return;e.preventDefault();let t=$("j"+a.dataset.d);if(!t){$("jF").querySelector("[data-c=all]").click();t=$("j"+a.dataset.d);}if(t){t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});t.classList.add("flash");setTimeout(()=>t.classList.remove("flash"),1400);}});
+ph("nav");sel="entry";dim();detail();sim();jr("all");
 }
 // Comentarios (API del sitio + Upstash)
 (()=>{
