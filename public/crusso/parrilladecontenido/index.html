@@ -1,0 +1,475 @@
+<!doctype html><html lang="es"><head><title>Parrilla Crussó Diciembre</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,800;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: client review of a monthly social calendar
+   IDEA a printed wall planner for December, each day carrying its piece
+   PICTURE the month grid with every publication's thumbnail on its date
+   COLOUR white / near-black, Crussó red for sale pieces, deep green for consideration, neutral for reach
+   TYPE Montserrat 800 italic (the brand's own headline face) + Inter
+   LAYOUT laptop: title row, full-width month grid, sticky date bar, one wide card per day; phone: same order, grid tighter, cards stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1110);--ink:light-dark(#151716,#eef0ef);--mute:light-dark(#5f6662,#a2a9a5);--line:light-dark(#e2e5e3,#2a2e2c);--soft:light-dark(#f4f5f4,#181b1a);--red:#e30613;--green:light-dark(#1f5a3d,#3f9a6c);--ph:light-dark(#e9ecea,#222624)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3.4vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.dn{font-family:Montserrat,Inter,sans-serif;font-weight:800;font-style:italic;letter-spacing:-.02em;line-height:1.05}
+h1{font-size:clamp(32px,4.8vw,52px);margin:0}
+h1 span{display:block;font-style:normal;font-weight:400;font-size:.5em;letter-spacing:0;color:var(--mute);margin-top:6px}
+h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 14px}
+.head{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.stats{display:flex;gap:22px;flex-wrap:wrap}
+.stat b{display:block;font:800 28px/1 Montserrat,sans-serif}
+.stat span{font-size:13px;color:var(--mute)}
+.draft{margin:16px 0 0;font-size:14px;color:var(--mute);max-width:80ch}
+.draft b{color:var(--ink)}
+.tabs{display:flex;gap:6px;margin:22px 0 12px;flex-wrap:wrap;align-items:center}
+.tabs button{font:500 14px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 16px;min-height:40px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.legend{display:flex;gap:14px;margin-left:auto;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wd{font-size:12px;color:var(--mute);text-align:center;padding-bottom:2px}
+.day{position:relative;aspect-ratio:4/5;border-radius:10px;background:var(--soft);overflow:hidden;color:inherit;text-decoration:none;display:block}
+.day.empty{background:transparent}
+.day .n{position:absolute;left:6px;top:5px;font:800 clamp(12px,1.6vw,18px)/1 Montserrat,sans-serif;color:var(--mute);z-index:2}
+.day.has .n{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.day img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.day.has{outline:3px solid transparent;outline-offset:-3px;transition:transform .15s}
+.day.has:hover{transform:translateY(-2px)}
+.day .k{position:absolute;left:0;right:0;bottom:0;height:5px;z-index:2}
+.k-venta{background:var(--red)}.k-consideracion{background:var(--green)}.k-alcance{background:#8a918d}
+.day .lm{position:absolute;right:5px;bottom:9px;z-index:2;font-size:10px;font-weight:600;background:#c9a24a;color:#151716;border-radius:99px;padding:1px 6px}
+.day.lamp img{opacity:.85}
+.day .p{position:absolute;right:5px;top:5px;z-index:2;font-size:11px;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:1px 7px}
+@media(max-width:600px){.cal{gap:3px}.day{border-radius:6px}.day .p{display:none}.day .lm{font-size:0;width:9px;height:9px;padding:0;right:4px}.wd{font-size:11px}}
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;max-width:640px;margin:0 auto}
+.feed a{position:relative;aspect-ratio:4/5;background:var(--ph);overflow:hidden;display:block}
+.feed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feed span{position:absolute;left:6px;bottom:6px;font-size:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:1px 8px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px))}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;font:600 14px Inter,sans-serif;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:7px 14px;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.chips a i{width:8px;height:8px;border-radius:50%}
+.chips a[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:grid;gap:clamp(18px,3vw,28px)}
+.card{border:1px solid var(--line);border-radius:20px;overflow:hidden;scroll-margin-top:calc(70px + env(safe-area-inset-top,0px))}
+.ch{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:16px clamp(16px,2.4vw,24px);background:var(--soft);border-bottom:1px solid var(--line)}
+.dn{font-size:clamp(22px,2.6vw,28px)}
+.ch .t{flex:1 1 260px;font-size:17px;font-weight:500}
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap;color:#fff}
+.st{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap;border:1px solid var(--line)}
+.st.pend{border-color:var(--red);color:var(--red)}
+.cb{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,2.6vw,30px);padding:clamp(16px,2.4vw,24px)}
+@media(max-width:880px){.cb{grid-template-columns:minmax(0,1fr)}}
+.stage{display:flex;gap:12px;align-items:flex-start}
+.viewer{position:relative;flex:1 1 auto;max-width:460px}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:12px;background:var(--ph)}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;margin:0;aspect-ratio:4/5;cursor:zoom-in}
+.slide.s{aspect-ratio:9/16}
+.slide img,.story img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.story{position:relative;flex:0 0 36%;max-width:250px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--ph);margin:0;cursor:zoom-in}
+.lb{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;padding:2px 9px;border-radius:99px;z-index:2}
+.cnt{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;padding:2px 9px;border-radius:99px;z-index:2}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#151716;font-size:20px;cursor:pointer;z-index:2;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.arr.l{left:8px}.arr.r{right:8px}.arr:disabled{opacity:0;pointer-events:none}
+.thumbs{display:flex;gap:6px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
+.thumbs button{flex:0 0 52px;aspect-ratio:4/5;position:relative;border:2px solid transparent;border-radius:7px;overflow:hidden;padding:0;background:var(--ph);cursor:pointer}
+.thumbs button[aria-current=true]{border-color:var(--red)}
+.thumbs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:560px){.stage{flex-direction:column}.viewer{max-width:none;width:100%}.story{flex-basis:auto;width:62%;max-width:none;align-self:center}}
+.cap{background:var(--soft);border-radius:14px;padding:16px 18px;font-size:15px;align-self:start}
+.cap h3{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px}
+.cap p{white-space:pre-line;margin:0 0 10px}
+.cap .hs{color:var(--green);font-weight:500}
+.copy{font:500 14px Inter,sans-serif;border:0;background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 16px;min-height:40px;cursor:pointer}
+.note{margin-top:14px;font-size:14px;border-left:3px solid var(--red);padding:2px 0 2px 10px}
+.nav{display:flex;justify-content:space-between;gap:10px;padding:0 clamp(16px,2.4vw,24px) 16px;font-size:14px}
+.nav a{color:var(--mute);text-decoration:none;padding:6px 0}
+.nav a:hover{color:var(--ink)}
+.dates{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px;padding:0;list-style:none}
+.dates li{font-size:14px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:4px 12px;white-space:nowrap;background:var(--bg)}
+.dates li.opt{border-style:dashed;color:var(--mute)}
+.tasks{columns:2 300px;column-gap:40px;margin:0;padding-left:18px}
+.tasks li{margin-bottom:8px;break-inside:avoid}
+footer{color:var(--mute);font-size:13px;margin-top:18px}
+.box{position:fixed;inset:0;z-index:50;background:rgba(8,9,9,.94);display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top,0px)) 0 calc(10px + env(safe-area-inset-bottom,0px))}
+.box .top{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:0 max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));font-size:14px}
+.box .x{font-size:15px;border:0;background:#fff;color:#151716;border-radius:99px;padding:8px 16px;min-height:40px;cursor:pointer}
+.big{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.big::-webkit-scrollbar{display:none}
+.big figure{flex:0 0 100%;scroll-snap-align:center;margin:0;display:grid;place-items:center;padding:0 12px}
+.big img{max-width:100%;max-height:calc(100svh - 90px);object-fit:contain;border-radius:8px}
+.box .arr{background:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.day.has{transition:none}}
+
+.cm{border-top:1px solid var(--line);padding:16px 18px 18px}
+.cm h3{margin:0 0 10px;font-size:15px}
+.cm h3 em{font-style:normal;color:var(--mute);font-weight:400}
+.cm ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.cm li{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:15px}
+.cm li.done{opacity:.6}
+.cm .who{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:2px}
+.cm .who b{color:var(--ink)}
+.cm .tx{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.cm .acts{display:flex;gap:14px;margin-top:6px}
+.cm .acts button{all:unset;cursor:pointer;font-size:13px;color:var(--mute);text-decoration:underline;min-height:24px}
+.cm form{display:grid;gap:8px}
+.cm textarea{font:16px/1.4 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:76px;resize:vertical;width:100%}
+.cm .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cm .msg{font-size:13px;color:var(--mute)}
+.cm .empty{font-size:14px;color:var(--mute);margin:0 0 12px}
+.cbadge{font:500 13px Inter,sans-serif;background:var(--ink);color:var(--bg);border-radius:99px;padding:2px 10px}
+img{max-width:100%}html{-webkit-text-size-adjust:100%}.cp{scroll-margin-top:64px}
+.cp h3{font:800 italic 18px/1.1 Montserrat,sans-serif;letter-spacing:-.01em;margin:26px 0 10px}
+.cp-why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:16px 0 0}
+.cp-why>div{background:var(--soft);border-radius:14px;padding:16px 18px}
+.cp-why h4{margin:0 0 6px;font:800 italic 16px/1.1 Montserrat,sans-serif}
+.cp-why p,.cp-why ul{margin:0;font-size:14.5px;color:var(--mute);padding:0}
+.cp-why ul{list-style:none;display:grid;gap:4px}
+.cp-why b{color:var(--ink)}
+.cp-tl{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px}
+.cp-tl button{flex:1 1 0;min-width:112px;text-align:left;font:inherit;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:12px;padding:10px 12px;cursor:pointer;min-height:64px}
+.cp-tl button b{display:block;font:600 14px Inter,sans-serif}
+.cp-tl button span{font-size:13px;color:var(--mute)}
+.cp-tl button[aria-pressed=true]{border-color:var(--ink);background:var(--bg)}
+.cp-tl button::before{content:"";display:block;height:4px;border-radius:2px;margin-bottom:8px;background:var(--c)}
+.cp-ph{margin:10px 0 0;background:var(--soft);border-radius:14px;padding:14px 18px;font-size:15px}
+.cp-ph b{font-weight:600}
+.cp-tag{display:inline-block;font:600 12px Inter,sans-serif;border-radius:99px;padding:2px 10px;margin-right:6px;color:#fff;background:var(--c)}
+.cp-f{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.cp-f button{font:500 14px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 16px;min-height:40px;cursor:pointer}
+.cp-f button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fl{position:relative;display:grid;gap:30px 14px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px;margin:0 auto;padding:4px 0}
+.fl>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.fl .e{fill:none;stroke-width:2;transition:opacity .2s}
+.e-a{stroke:var(--red)}.e-b{stroke:var(--green)}.e-n{stroke:var(--mute)}
+.nd{display:flex;flex-direction:column;position:relative;z-index:1;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:104px;transition:opacity .2s,box-shadow .15s}
+.nd small{display:block;font:600 12px Inter,sans-serif;color:var(--c);margin-bottom:3px}
+.nd b{display:block;font:800 italic 15px/1.15 Montserrat,sans-serif;letter-spacing:-.01em}
+.nd span{display:block;font-size:13px;color:var(--mute);margin-top:4px;line-height:1.35}
+.nd[aria-pressed=true]{box-shadow:0 0 0 2px var(--c)}
+.nd.big{justify-content:center;min-height:84px;background:var(--ink);color:var(--bg);border-color:var(--ink);border-left-color:var(--ink)}
+.nd.big span{color:inherit;opacity:.75}
+.nd.big[aria-pressed=true]{box-shadow:0 0 0 2px var(--red)}
+.nd.off,.fl .e.off{opacity:.22}
+#n-entry,#n-draw,#n-prize{grid-column:1/3}
+#n-entry{grid-row:1}
+#n-a1{grid-column:1;grid-row:2}#n-a2{grid-column:1;grid-row:3}#n-a3{grid-column:1;grid-row:4}
+#n-b1{grid-column:2;grid-row:2}#n-b2{grid-column:2;grid-row:3}#n-b3{grid-column:2;grid-row:4}
+#n-draw{grid-row:5}#n-prize{grid-row:6}
+@media(min-width:1180px){
+.fl{max-width:none;gap:16px 44px;grid-template-columns:repeat(6,minmax(0,1fr))}
+#n-entry{grid-column:1;grid-row:1/3}
+#n-a1{grid-column:2;grid-row:1}#n-a2{grid-column:3;grid-row:1}#n-a3{grid-column:4;grid-row:1}
+#n-b1{grid-column:2;grid-row:2}#n-b2{grid-column:3;grid-row:2}#n-b3{grid-column:4;grid-row:2}
+#n-draw{grid-column:5;grid-row:1/3}#n-prize{grid-column:6;grid-row:1/3}
+.nd{min-height:120px}
+}
+.cp-dt{margin-top:14px;background:var(--soft);border-radius:14px;padding:16px 18px}
+.cp-dt h4{margin:0 0 8px;font:800 italic 18px/1.1 Montserrat,sans-serif}
+.cp-dt dl{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 24px;margin:0}
+@media(min-width:760px){.cp-dt dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cp-dt dt{font:600 13px Inter,sans-serif;color:var(--mute)}
+.cp-dt dd{margin:0;font-size:15px}
+.cp-dt .pd{grid-column:1/-1;background:color-mix(in srgb,#c9a24a 22%,transparent);border-radius:10px;padding:8px 12px}
+.cp-sim{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:10px}
+.cp-sim h4{margin:0;font:800 italic 18px/1.1 Montserrat,sans-serif}
+.cp-sim h4 em{font:400 13px Inter,sans-serif;color:var(--mute)}
+.cp-sim label{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}
+.cp-sim input[type=range]{flex:1 1 220px;accent-color:var(--red);min-height:32px}
+.cp-sim input[type=checkbox]{width:20px;height:20px;accent-color:var(--green)}
+.cp-sim output{font-weight:600}
+.cp-res{display:flex;gap:18px;flex-wrap:wrap;align-items:end}
+.cp-res b{display:block;font:800 36px/1 Montserrat,sans-serif}
+.cp-res span{font-size:13px;color:var(--mute)}
+.cp-res div:last-child b{color:var(--red)}
+@media(prefers-reduced-motion:reduce){.nd,.fl .e{transition:none}}
+</style></head><body>
+
+<div class="band"><div class="wrap">
+  <div class="head">
+    <h1>Parrilla Crussó · diciembre 2026<span>Calendario orgánico para revisión de Robinson Rojas</span></h1>
+    <div class="stats" id="stats"></div>
+  </div>
+  <p class="draft"><b>Boceto por aprobar.</b> Imágenes, textos, precios y fechas pueden cambiar en el diseño final. Toca un día del calendario para ver la pieza; toca cualquier imagen para verla en grande. Los videos de los reels se envían aparte; aquí van sus portadas. <a href="#campana" style="color:var(--red);font-weight:600">Campaña del 15 dic al 20 ene ↓</a></p>
+  <div class="tabs" role="group" aria-label="Vista">
+    <button id="tCal" aria-pressed="true">Calendario</button>
+    <button id="tFeed" aria-pressed="false">Así se ve el feed</button>
+    <div class="legend"><span><i class="k-venta"></i>Venta</span><span><i class="k-consideracion"></i>Consideración</span><span><i class="k-alcance"></i>Alcance</span><span><i style="background:#c9a24a"></i>Historia lámpara</span></div>
+  </div>
+  <div id="vCal"><div class="cal" id="cal"></div></div>
+  <div id="vFeed" hidden><div class="feed" id="feed"></div></div>
+</div></div>
+
+<nav class="bar" aria-label="Ir a un día"><div class="chips" id="chips"></div></nav>
+
+<div class="band"><div class="wrap"><div class="cards" id="cards"></div></div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2>Tareas de diseño que no van al feed</h2>
+  <ul class="tasks">
+    <li>1 dic · Propuesta de decoración de la ventana de Navidad (local 30)</li>
+    <li>1 dic · 3 banners de Navidad para la web: Ballet, iCloud y Star</li>
+    <li>2 dic · Bonos físicos de regalo</li>
+    <li>Hecho · Foto de la lámpara de escritorio para la promoción</li>
+    <li>2 dic · Banner de bonos en la web y sección de bonos en el home</li>
+    <li>Hecho · Bonos digitales por montos publicados en la web</li>
+    <li>Pendiente · Confirmar la apertura del nuevo local de Gran Estación</li>
+  </ul>
+  <footer>Archivo: Figma «Crussó · Diciembre 2026», página Parrilla. Imágenes generadas en Magnific. Todo está por aprobar.</footer>
+</div></div>
+
+<div class="band cp" id="campana" style="padding-top:0"><div class="wrap">
+  <h2>Campaña · rifa de la silla S100 · 15 dic al 20 ene</h2>
+  <p class="draft"><b>Boceto por aprobar.</b> Una silla S100 (valor $1.700.000), un solo sorteo y dos caminos para entrar. Toca los pasos del diagrama para ver qué es cada uno, por qué está y qué pieza lo acompaña. Las reglas de opciones son una propuesta.</p>
+  <div class="cp-why">
+    <div><h4>Por qué</h4><p>Pasada la Navidad baja el motivo de regalo. Un premio claro mantiene a la gente mirando la marca hasta el 20 de enero, justo antes de la apertura de Gran Estación.</p></div>
+    <div><h4>Para qué</h4><ul><li><b>Vender bonos</b> de regalo en la web</li><li><b>Sumar seguidores</b> en @tiendacrusso</li><li><b>Llevar gente a las sedes</b> y armar una base propia para la apertura</li></ul></div>
+    <div><h4>Cómo se gana</h4><p>Un solo premio y un solo sorteo. Cada camino, el bono o el Pasaporte, suma opciones al mismo sorteo.</p></div>
+    <div><h4>Falta definir</h4><ul><li>Fecha de apertura de Gran Estación</li><li>Presupuesto de pauta</li><li>Costo real de la S100</li><li>Línea de base: seguidores y bonos</li><li>Quién atiende el QR en cada sede</li></ul></div>
+  </div>
+
+  <h3>Cuándo pasa cada cosa</h3>
+  <div class="cp-tl" id="cpTl" role="group" aria-label="Fases de la campaña"></div>
+  <div class="cp-ph" id="cpPh" aria-live="polite"></div>
+
+  <h3>Cómo participa una persona</h3>
+  <div class="cp-f" id="cpF" role="group" aria-label="Qué camino ver">
+    <button data-m="all" aria-pressed="true">Los dos caminos</button>
+    <button data-m="a" aria-pressed="false">Modelo A · Compra un bono</button>
+    <button data-m="b" aria-pressed="false">Modelo B · Pasaporte Gran Estación</button>
+  </div>
+  <div class="fl" id="fl"></div>
+  <div class="cp-dt" id="cpDt" aria-live="polite"></div>
+
+  <div class="cp-sim">
+    <h4>Cuántas opciones tendría una persona <em>(regla propuesta, por confirmar)</em></h4>
+    <label for="sr">Bono comprado <output id="sv"></output></label>
+    <input type="range" id="sr" min="0" max="3000000" step="100000" value="500000">
+    <label><input type="checkbox" id="sb"> Visitó un showroom y se registró</label>
+    <label><input type="checkbox" id="sc" disabled> Fue acompañada</label>
+    <div class="cp-res"><div><b id="so1">0</b><span>por el bono</span></div><div><b id="so2">0</b><span>por el Pasaporte</span></div><div><b id="so3">0</b><span>opciones en total</span></div></div>
+    <p class="msg" style="margin:0;font-size:13px;color:var(--mute)">Propuesta: 1 opción desde $100.000 y 1 más por cada $500.000 adicionales, hasta 10 por el bono. Pasaporte: 1 por registro y 1 más si va acompañada.</p>
+  </div>
+  <div class="cm" data-day="campana" style="margin-top:22px"></div>
+</div></div>
+
+<div class="box" id="box" role="dialog" aria-modal="true" aria-label="Pieza en grande" hidden>
+  <div class="top"><span id="bt"></span><button class="x" id="bx">Cerrar</button></div>
+  <div style="position:relative;flex:1;display:flex;min-height:0"><div class="big" id="big"></div>
+  <button class="arr l" id="bl" aria-label="Anterior">‹</button><button class="arr r" id="br" aria-label="Siguiente">›</button></div>
+</div>
+
+<script>
+{
+const P=[
+ {d:1,dia:"Mar 1 dic",h:"Bonos de Navidad: queremos ser detallistas",f:"Carrusel · 5 láminas + historia",r:"alcance",ok:1,frames:[["12:10","v"],["12:18","v"],["12:26","v"],["12:34","v"],["12:42","v"],["73:2","s"]],kind:"Carrusel",
+  cap:"¿Quieres tener un detalle increíble esta Navidad, pero no sabes qué silla le quedaría perfecta? 🎁\n\nRegala un bono Crussó: tú eliges el monto, desde $100.000 hasta $5.000.000, y esa persona escoge la silla que mejor le sienta entre toda nuestra variedad.\n\nCómpralo en crusso.com.co 👉 y guarda este post para tu lista de regalos 📌",hs:"#BonoDeRegalo #Navidad #Crussó"},
+ {d:3,dia:"Jue 3 dic",h:"Eames en sus 4 colores",f:"Reel",r:"consideracion",ok:1,frames:[["31:4","s"]],kind:"Reel",
+  cap:"Una silla, cuatro personalidades ✨ La Eames en negro, blanco, verde esmeralda y caramelo. ¿Cuál es la tuya? 👉 crusso.com.co",hs:"#Eames #Diseño #Crussó",note:"Aprobado: se publica el video con esta portada."},
+ {d:4,dia:"Vie 4 dic",h:"Horarios de diciembre",f:"Post + historia",r:"venta",ok:1,frames:[["12:109","v"],["12:119","s"]],kind:"Post",
+  cap:"Estos son nuestros horarios en diciembre 🎄 Abrimos domingos y festivo para que vengas a probar tu silla sin afán.\n\n📍 Calle 109 #16-08: domingos 6, 13 y 20 y martes 8 (festivo)\n📍 Cra. 30 #73-15: domingos 6, 13 y 20\n🕚 11:00 a. m. a 4:00 p. m.\n\nInvierte en bienestar, comodidad y salud. ¡Te esperamos!\n👉 Encuéntralas en nuestra página web",hs:"#HorariosDiciembre #Navidad #Crussó",note:"Publicado el 5 de diciembre en Facebook e Instagram (post e historia)."},
+ {d:7,dia:"Lun 7 dic",h:"Noche de Velitas con Papá Noel",f:"Reel · 3 escenas",r:"alcance",ok:1,frames:[["105:3","s"]],kind:"Reel",
+  cap:"Esta Noche de Velitas alguien muy especial pasó por Crussó 🕯️✨ Que la luz de esta noche ilumine tu hogar, y tu rincón favorito también.\n\n👉 Encuéntranos en nuestra web",hs:"#DíaDeVelitas #Navidad #Crussó",note:"Reel de 3 escenas (15 s); esta imagen es la portada. Aprobado por Robinson con la Family."},
+ {d:10,dia:"Jue 10 dic",h:"Papá Noel ya estrenó silla · prima de Navidad",f:"Post + historia",r:"venta",ok:1,frames:[["105:87","v"],["105:171","s"]],kind:"Post",
+  cap:"Papá Noel ya estrenó silla 🎅✨ ¿Y tú, qué esperas?\n\nAprovecha tu prima de Navidad y estrena una silla premium. Por la compra de una Ballet Blanca, una Star o una iCloud recibe un regalo de Navidad 🎁\n\n👉 Encuéntralas en nuestra web",hs:"#Prima #Navidad #Crussó",note:"Robinson (9 dic): aprobado."},
+ {d:14,dia:"Lun 14 dic",h:"La lista de Papá Noel",f:"Carrusel · 5 láminas",r:"consideracion",ok:1,frames:[["105:340","v"],["105:508","v"],["105:424","v"],["105:592","v"],["105:675","v"]],kind:"Carrusel",
+  cap:"Papá Noel ya hizo su lista 📝🎅 Primero se recostó en la Libernova Verde, reclinable a 160°, después probó la malla de la Star Azul… y justo ahí lo pillaron.\n\n¿Tú cuál te llevarías? Guarda este post y etiqueta a quien se la regalarías 👇",hs:"#Star #Libernova #Navidad #Crussó",note:"Robinson (9 dic): Libernova Verde más clara y «reclinable a 160°» (ya en el texto); Ballet Roja con apoyabrazos rojos. Corregido el 14 dic: Ballet Roja con apoyabrazos rojos (lámina 5) y Libernova en un verde más claro (láminas 1, 3 y 5). Cambio del 14 dic: la lámina 2 ahora es «reclinable» (Libernova Verde) y la malla de la Star Azul pasa a la 3. Falta enviar a Robinson para aprobar."},
+ {d:15,dia:"Mar 15 dic",h:"Preventa Lavenne R9 Pro: reserva con 15% de descuento",f:"Reel de pauta",r:"venta",ok:0,frames:[["12:272","s"]],kind:"Reel",
+  cap:"Llegó nuestro Rolls Royce ✨ La nueva Lavenne R9 Pro ya está en preventa: resérvala con 15% de descuento 👉 crusso.com.co",hs:"#LavenneR9Pro #Preventa #Crussó",note:"Portada lista con el detalle del espaldar de la R9 Pro. Robinson (9 dic): el video aún no tiene los cambios que pidió, y la R9 Pro debe estar publicada en la web antes de salir en redes."},
+ {d:18,dia:"Vie 18 dic",h:"Última hora: llegó la prima · bono + lámpara de regalo",f:"Post + historia",r:"venta",ok:1,frames:[["105:759","v"],["105:843","s"]],kind:"Post",
+  cap:"📰 Última hora: ¡llegó la prima! 🎄\n\nEstrénala con un bono Crussó desde $100.000 hasta $5.000.000 y llévate de regalo una lámpara de escritorio 🎁 Quien lo recibe escoge su silla.\n\n👉 Cómpralo en minutos en nuestra web",hs:"#Prima #BonoDeRegalo #Navidad #Crussó",note:"Robinson (9 dic): el periódico dice «Última hora», como una noticia que Papá Noel está leyendo. Ya aplicado, y ahora la portada del periódico muestra la iCloud, la misma silla en la que está sentado."},
+ {d:21,dia:"Lun 21 dic",h:"Expectativa Gran Estación: algo grande se viene",f:"Reel · 6 escenas · Papá Noel misterioso",r:"alcance",ok:1,frames:[["124:152","s"]],kind:"Reel",
+  cap:"Algo grande se está armando en Gran Estación 👀✨\n\nMuy pronto, una nueva tienda Crussó para que pruebes tu silla en persona. Activa las notificaciones para no perderte la apertura 🔔\n\n👉 crusso.com.co",hs:"#GranEstación #Bogotá #Crussó",note:"Papá Noel misterioso recorre Gran Estación de noche y cierra con el letrero iluminado del centro comercial. Esta imagen es la portada; el video se envía aparte."},
+ {d:22,dia:"Mar 22 dic",h:"Este fue nuestro 2026",f:"Carrusel · 5 láminas + historia",r:"alcance",ok:1,frames:[["124:17","v"],["146:79","v"],["135:2","v"],["135:69","v"],["135:136","v"],["124:84","s"]],kind:"Carrusel",
+  cap:"Este fue nuestro 2026 ✨ 1.467 sillas vendidas, 18 contenedores importados, 14 modelos de sillas nuevas y clientes en 27 departamentos de Colombia. Un año acompañándote en tu oficina, en tu casa y en tus grandes metas.\n\nGracias por elegir Crussó. Y lo mejor de sentarnos contigo… es todo lo que viene 🪑🥂\n\n👉 Encuéntranos en nuestra web",hs:"#Crussó #Balance2026 #SillasErgonómicas",note:"Robinson (9 dic): cifras del año, una por lámina, sobre un plano detalle de cada silla."},
+ {d:24,dia:"Jue 24 dic",h:"Feliz Navidad · gracias por ser parte de tus espacios",f:"Post + historia",r:"alcance",ok:1,frames:[["105:1097","v"],["105:1181","s"]],kind:"Post",
+  cap:"Gracias por permitirnos ser parte de tus espacios y grandes momentos. ¡Feliz Navidad! 🎄✨\n\nDe parte de todo el equipo Crussó.",hs:"#FelizNavidad #Navidad #Crussó",note:"Robinson (9 dic): la silla cambia a la C500 PRO gris. Ya aplicado."},
+ {d:30,dia:"Mié 30 dic",h:"Nos tomamos una breve pausa · volvemos el lunes 4 de enero",f:"Post + historia",r:"alcance",ok:1,frames:[["105:1266","v"],["105:1350","s"]],kind:"Post",
+  cap:"Nos tomamos una breve pausa 🪑\n\nDespués de un año entero sentados contigo, descansamos unos días. Volvemos el lunes 4 de enero para asesorarte y ayudarte a escoger la silla con la que arrancas el 2027.\n\n📍 Calle 109 #16-08 · Cra. 30 #73-15\n👉 crusso.com.co",hs:"#Crussó #SillasErgonómicas #Bogotá",note:"Robinson (9 dic): frase «Nos tomamos una breve pausa», fondo oscuro, una sola silla, logo sin gorro y sin personas. Esta pieza reemplaza también la del 31 de diciembre."}
+];
+const LAMP=[10,12,14,16,18,20,22,24,26,28],LINK="https://crusso.com.co/collections/all";
+const PROG={14:"Lun 14 dic · 9:15 a. m.",18:"Vie 18 dic · post 9:40 a. m. · historia 9:55 a. m.",21:"Lun 21 dic · 10:00 a. m. (reel con portada)",22:"Mar 22 dic · carrusel 9:20 a. m. · historia 9:35 a. m.",24:"Jue 24 dic · post 9:00 a. m. · historia 9:10 a. m.",30:"Mié 30 dic · post 9:45 a. m. · historia 10:00 a. m."};
+const RL={venta:"Venta",consideracion:"Consideración",alcance:"Alcance"},CL={venta:"var(--red)",consideracion:"var(--green)",alcance:"#8a918d"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const src=id=>`img/${id.replace(":","-")}.jpg?v=42`;
+const img=(id,lazy=1)=>`<img alt="" ${lazy?'loading="lazy"':''} src="${src(id)}">`;
+const by={};P.forEach(p=>by[p.d]=p);
+const pend=P.filter(p=>!p.ok).length;
+document.getElementById("stats").innerHTML=`<div class="stat"><b>${P.length}</b><span>publicaciones</span></div><div class="stat"><b>${P.filter(p=>p.kind==="Carrusel").length}</b><span>carruseles</span></div><div class="stat"><b>${P.filter(p=>p.kind==="Reel").length}</b><span>reels</span></div><div class="stat"><b>${pend}</b><span>por ajustar</span></div><div class="stat"><b id="cTot">0</b><span>comentarios</span></div>`;
+const W=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+let cal=W.map(w=>`<div class="wd">${w}</div>`).join("")+`<div class="day empty"></div>`;
+for(let d=1;d<=31;d++){const p=by[d],L=LAMP.includes(d),lm=L?`<span class="lm">Lámpara</span>`:"";cal+=!p&&L?`<a class="day has lamp" href="#lampara" aria-label="${d} dic: historia lámpara de regalo">${img("31:40",0)}<span class="n">${d}</span>${lm}<span class="k k-venta"></span></a>`:p?`<a class="day has" href="#d${d}" aria-label="${esc(p.dia+': '+p.h)}">${img(p.frames[0][0],0)}<span class="n">${d}</span>${p.kind!=="Post"?`<span class="p">${p.kind}</span>`:""}${lm}<span class="k k-${p.r}"></span></a>`:`<div class="day"><span class="n">${d}</span></div>`;}
+document.getElementById("cal").innerHTML=cal;
+document.getElementById("feed").innerHTML=P.slice().reverse().map(p=>`<a href="#d${p.d}" aria-label="${esc(p.dia)}">${img(p.frames[0][0])}<span>${p.d} dic</span></a>`).join("");
+const tC=document.getElementById("tCal"),tF=document.getElementById("tFeed");
+const view=f=>{tC.setAttribute("aria-pressed",!f);tF.setAttribute("aria-pressed",f);document.getElementById("vCal").hidden=f;document.getElementById("vFeed").hidden=!f;};
+tC.onclick=()=>view(false);tF.onclick=()=>view(true);
+document.getElementById("chips").innerHTML=P.map(p=>`<a href="#d${p.d}" data-chip="${p.d}"><i style="background:${CL[p.r]}"></i>${p.d} dic</a>`+(p.d===10?`<a href="#lampara" data-chip="ampara"><i style="background:#c9a24a"></i>Historia lámpara</a>`:"")).join("");
+const LC=`<article class="card" id="lampara">
+  <div class="ch"><span class="dn">Día de por medio</span><span class="t">Historia: tu silla trae regalo · lámpara de escritorio gratis</span><span class="pill" style="background:var(--red)">Venta</span><span class="st">Programada en Meta</span></div>
+  <div class="cb" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))"><div><div class="stage" style="justify-content:center"><figure class="story" style="flex:0 1 300px;max-width:300px;width:100%" data-open="lamp" data-i="0"><span class="lb">Historia</span>${img("31:40")}</figure></div></div>
+  <div class="cap"><h3>Calendario de publicación · 10 historias</h3>
+   <ul class="dates">${LAMP.map(d=>`<li>${["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"][new Date(2026,11,d).getDay()]} ${d}</li>`).join("")}<li class="opt">Mié 30 · por confirmar</li></ul>
+   <h3>Sticker de enlace</h3><p>Texto del sticker: <b>Escoge tu silla</b>\nEnlace: <b>${LINK}</b>\nUbicación: debajo del texto «Lámpara de escritorio gratis…», sin tapar la lámpara ni el moño.</p>
+   <button class="copy" data-link="1">Copiar enlace</button>
+   <div class="note">Programadas en Facebook e Instagram desde Meta Business Suite: hoy 10 dic a las 6:00 p. m. y las demás a las 12:00 m. Facebook lleva enlace para deslizar hacia arriba e Instagram el sticker «Escoge tu silla». El 30 dic coincide con la pieza de la pausa: por confirmar.</div></div></div>
+ <div class="cm" data-day="lampara"></div></article>`;
+document.getElementById("cards").innerHTML=P.map((p,i)=>{
+ const v=p.frames.filter(f=>f[1]==="v"),st=p.frames.filter(f=>f[1]==="s");
+ const main=v.length?v:st,story=v.length?st[0]:null,n=main.length;
+ const lab=main===st?"Portada reel":(n>1?"Carrusel":"Post");
+ const prev=P[i-1],next=P[i+1];
+ return `<article class="card" id="d${p.d}">
+  <div class="ch"><span class="dn">${esc(p.dia)}</span><span class="t">${esc(p.h)}</span><span class="pill" style="background:${CL[p.r]}">${RL[p.r]}</span><span class="st ${PROG[p.d]?"":(p.ok?"":"pend")}">${PROG[p.d]?"Programada en Meta":(p.ok?"Lista para revisar":"Con ajustes pendientes")}</span></div>
+  <div class="cb"><div>
+   <div class="stage">
+    <div class="viewer" data-v="${p.d}"><span class="lb">${lab}</span>${n>1?`<span class="cnt" data-c>1 / ${n}</span>`:""}
+     <div class="slides">${main.map(([id,t],j)=>`<figure class="slide ${t}" data-open="${p.d}" data-i="${j}">${img(id)}</figure>`).join("")}</div>
+     ${n>1?`<button class="arr l" data-dir="-1" aria-label="Lámina anterior" disabled>‹</button><button class="arr r" data-dir="1" aria-label="Lámina siguiente">›</button>`:""}
+    </div>
+    ${story?`<figure class="story" data-open="${p.d}" data-i="${n}"><span class="lb">Historia</span>${img(story[0])}</figure>`:""}
+   </div>
+   ${n>1?`<div class="thumbs">${main.map(([id],j)=>`<button data-go="${j}" data-for="${p.d}" aria-label="Ver lámina ${j+1}" aria-current="${j===0}">${img(id)}</button>`).join("")}</div>`:""}
+  </div>
+  <div class="cap"><h3>${esc(p.f)} · caption</h3><p>${esc(p.cap)}</p>${p.hs?`<p class="hs">${esc(p.hs)}</p>`:""}<button class="copy" data-copy="${p.d}">Copiar caption</button>${p.note?`<div class="note">${esc(p.note)}</div>`:""}${PROG[p.d]?`<div class="note">Programada en Facebook e Instagram: ${esc(PROG[p.d])}.</div>`:""}</div></div>
+  <div class="cm" data-day="${p.d}"></div>
+  <div class="nav">${prev?`<a href="#d${prev.d}">‹ ${esc(prev.dia)}</a>`:"<span></span>"}${next?`<a href="#d${next.d}">${esc(next.dia)} ›</a>`:"<a href='#'>Volver arriba ↑</a>"}</div>
+ </article>`+(p.d===10?LC:"");}).join("");
+const sync=v=>{const s=v.querySelector(".slides"),n=s.children.length;if(n<2)return;const i=Math.round(s.scrollLeft/s.clientWidth);v.querySelector("[data-c]").textContent=`${i+1} / ${n}`;v.querySelector(".arr.l").disabled=i<=0;v.querySelector(".arr.r").disabled=i>=n-1;document.querySelectorAll(`.thumbs [data-for="${v.dataset.v}"]`).forEach((b,j)=>b.setAttribute("aria-current",j===i));};
+document.querySelectorAll(".viewer").forEach(v=>v.querySelector(".slides").addEventListener("scroll",()=>sync(v),{passive:true}));
+const box=document.getElementById("box"),big=document.getElementById("big"),bt=document.getElementById("bt"),bl=document.getElementById("bl"),br=document.getElementById("br");
+let bn=0,last=null;
+const bsync=()=>{const i=Math.round(big.scrollLeft/(big.clientWidth||1));bl.disabled=i<=0;br.disabled=i>=bn-1;bt.textContent=bt.dataset.t+(bn>1?` · ${i+1} de ${bn}`:"");};
+const open=(d,i)=>{const p=d==="lamp"?{dia:"Historia lámpara",frames:[["31:40","s"]]}:by[d];const f=p.frames;bn=f.length;bt.dataset.t=p.dia;big.innerHTML=f.map(([id])=>`<figure><img alt="" src="${src(id)}"></figure>`).join("");last=document.activeElement;box.hidden=false;document.body.style.overflow="hidden";requestAnimationFrame(()=>{big.scrollTo({left:i*big.clientWidth});bsync();document.getElementById("bx").focus();});};
+const close=()=>{box.hidden=true;document.body.style.overflow="";big.innerHTML="";if(last)last.focus();};
+big.addEventListener("scroll",bsync,{passive:true});
+document.getElementById("bx").onclick=close;
+bl.onclick=()=>big.scrollBy({left:-big.clientWidth,behavior:"smooth"});br.onclick=()=>big.scrollBy({left:big.clientWidth,behavior:"smooth"});
+document.addEventListener("keydown",e=>{if(box.hidden)return;if(e.key==="Escape")close();if(e.key==="ArrowRight")br.click();if(e.key==="ArrowLeft")bl.click();});
+document.addEventListener("click",e=>{
+ const a=e.target.closest(".viewer .arr");if(a){const s=a.closest(".viewer").querySelector(".slides");s.scrollBy({left:(+a.dataset.dir)*s.clientWidth,behavior:"smooth"});return;}
+ const g=e.target.closest("[data-go]");if(g){const s=document.querySelector(`[data-v="${g.dataset.for}"] .slides`);s.scrollTo({left:(+g.dataset.go)*s.clientWidth,behavior:"smooth"});return;}
+ const o=e.target.closest("[data-open]");if(o){open(o.dataset.open==="lamp"?"lamp":+o.dataset.open,+o.dataset.i);return;}
+ const k=e.target.closest("[data-link]");if(k){try{navigator.clipboard.writeText(LINK).then(()=>{k.textContent="Copiado";setTimeout(()=>k.textContent="Copiar enlace",1500)}).catch(()=>{})}catch(_){}return;}
+ const c=e.target.closest("[data-copy]");if(c){const p=by[c.dataset.copy];const t=p.cap+(p.hs?"\n\n"+p.hs:"");try{navigator.clipboard.writeText(t).then(()=>{c.textContent="Copiado";setTimeout(()=>c.textContent="Copiar caption",1500)}).catch(()=>{})}catch(_){}}
+});
+const chips=document.getElementById("chips");
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;const d=en.target.id.slice(1);chips.querySelectorAll("a").forEach(a=>{const on=a.dataset.chip===d;a.setAttribute("aria-current",on);if(on)chips.scrollTo({left:a.offsetLeft-chips.clientWidth/2+a.offsetWidth/2,behavior:"smooth"});});});},{rootMargin:"-30% 0px -60% 0px"});
+document.querySelectorAll(".card").forEach(c=>io.observe(c));
+
+// Campaña: diagrama de flujo interactivo
+{
+const RED="var(--red)",GRN="var(--green)",INK="var(--ink)";
+const PH=[
+ ["nav","Navidad","15 al 25 dic",11,"Modelo A",RED,"Los bonos ya están en la web y es temporada de regalo. Todas las piezas invitan a comprar un bono y seguir a @tiendacrusso. El Pasaporte funciona en las sedes."],
+ ["fin","Cierre de año","26 dic al 2 ene",8,"Modelo A",RED,"Regalos tardíos y bonos para estrenar en enero. Las tiendas cierran el 1 y el 2 de enero, así que el Pasaporte se pausa esos días."],
+ ["reg","Regreso","3 al 14 ene",12,"Modelo B",GRN,"Las tiendas reabren el 3 de enero. El mensaje pasa a estrenar silla para el regreso a la oficina y al estudio, y el Pasaporte toma el protagonismo. Si Gran Estación ya abrió, entra al Pasaporte."],
+ ["ult","Última llamada","15 al 19 ene",5,"Los dos",INK,"Cuenta regresiva, repost de quienes participan y anuncio del live. El 19 cierran la compra de bonos y el registro."],
+ ["sor","Sorteo","20 ene",1,"Los dos",INK,"Live en Instagram con el sorteo único. El 21 se publica la ganadora."]
+];
+const ND=[
+ ["entry","n","","Ve la campaña","Posts, stories, reels y pauta, del 15 dic al 20 ene",1,{q:"Toda pieza lleva la misma invitación: una silla S100 y dos formas de entrar.",p:"Una promesa clara, y cada persona elige su camino.",i:"Carruseles, stories y reels en @tiendacrusso, y pauta si hay presupuesto.",m:"Alcance, clics al enlace de bonos y escaneos del QR.",x:"Presupuesto de pauta."}],
+ ["a1","a","Modelo A","Compra un bono","En crusso.com.co, desde $100.000",0,{q:"La persona compra un bono de regalo en la web.",p:"Es el camino de menos esfuerzo: la web ya vende bonos desde diciembre.",i:"Stories con enlace y un post que explique cómo participar.",m:"Bonos vendidos y valor total.",x:"Línea de base de ventas de bonos de diciembre."}],
+ ["a2","a","Modelo A","Sigue a @tiendacrusso","Requisito para participar",0,{q:"Quien compra el bono también tiene que seguir la cuenta.",p:"Cada venta deja un seguidor, y esa audiencia es propia.",i:"Aviso en la página del bono y en la confirmación de compra.",m:"Seguidores nuevos frente a la línea de base del 14 de dic.",x:"Seguidores actuales de @tiendacrusso."}],
+ ["a3","a","Modelo A","Gana opciones","1 desde $100.000, +1 por cada $500.000",0,{q:"Cada compra convierte en opciones para el sorteo.",p:"Quien compra más tiene más opciones, sin dejar fuera a quien compra el bono mínimo.",i:"Tabla de opciones en los términos y condiciones.",m:"Bonos por monto: cuántos compran el mínimo y cuántos suben.",x:"Regla propuesta: tope de 10 opciones por persona."}],
+ ["b1","b","Modelo B · Pasaporte Gran Estación","Visita un showroom","Calle 109, Cra. 30 y Gran Estación al abrir",0,{q:"La persona va a una sede.",p:"En la tienda se decide la compra: probar la silla vale más que verla.",i:"Reel desde el showroom y story con ubicación de cada sede.",m:"Visitas por sede.",x:"Fecha de apertura de Gran Estación. Mientras tanto, funciona en dos sedes."}],
+ ["b2","b","Modelo B · Pasaporte Gran Estación","Prueba una silla","Con el equipo de la tienda",0,{q:"Un asesor muestra la ergonomía y deja probar las sillas.",p:"Convierte la visita en una experiencia y no en solo un trámite.",i:"Cartel en tienda con el QR del Pasaporte.",m:"Personas que prueban frente a personas que se registran.",x:"Quién atiende el QR en cada sede."}],
+ ["b3","b","Modelo B · Pasaporte Gran Estación","Se registra con QR","1 opción, +1 si va acompañada",0,{q:"Un formulario corto: nombre, celular, correo y que sigue la cuenta.",p:"Deja una base de datos propia para avisar de la apertura de Gran Estación.",i:"Formulario con aviso de tratamiento de datos personales y solo para mayores de edad.",m:"Registros por sede y acompañantes.",x:"Quién custodia la base de datos."}],
+ ["draw","n","","Sorteo único","Live en Instagram · 20 ene",1,{q:"Todas las opciones, del bono y del Pasaporte, entran al mismo sorteo.",p:"En vivo se ve que el sorteo es transparente.",i:"Live en Instagram y recordatorio en stories el 19.",m:"Espectadores del live y alcance de la cuenta regresiva.",x:"Fecha final del sorteo y quién lo conduce."}],
+ ["prize","n","","Gana la S100","Valor $1.700.000",1,{q:"La ganadora se anuncia el 21 de enero y recibe su silla.",p:"El premio es lo que la gente quiere ver y mostrar.",i:"Post y reel de anuncio, y entrega filmada con permiso.",m:"Alcance del anuncio.",x:"Entrega en tienda o en la inauguración de Gran Estación, según la fecha."}]
+];
+const E=[["entry","a1","a"],["entry","b1","b"],["a1","a2","a"],["a2","a3","a"],["a3","draw","a"],["b1","b2","b"],["b2","b3","b"],["b3","draw","b"],["draw","prize","n"]];
+const $=id=>document.getElementById(id),fl=$("fl"),col={a:RED,b:GRN,n:INK};
+let mode="all",sel="entry";
+const M=(c,id)=>`<marker id="ar-${c}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${c==="a"?"var(--red)":c==="b"?"var(--green)":"var(--mute)"}"/></marker>`;
+fl.innerHTML=`<svg aria-hidden="true"><defs>${M("a")+M("b")+M("n")}</defs><g id="eg"></g></svg>`+ND.map(n=>`<button type="button" class="nd${n[5]?" big":""}" id="n-${n[0]}" data-id="${n[0]}" data-m="${n[1]}" style="--c:${col[n[1]]}" aria-pressed="false">${n[2]?`<small>${n[2]}</small>`:""}<b>${n[3]}</b><span>${n[4]}</span></button>`).join("");
+const mq=matchMedia("(min-width:1180px)");
+function route(){
+ const R=fl.getBoundingClientRect();let h="";
+ E.forEach(([f,t,c])=>{const a=$("n-"+f).getBoundingClientRect(),b=$("n-"+t).getBoundingClientRect();let d;
+  if(mq.matches){const x1=a.right-R.left,y1=a.top+a.height/2-R.top,x2=b.left-R.left-3,y2=b.top+b.height/2-R.top,k=(x2-x1)/2;d=`M${x1} ${y1}C${x1+k} ${y1} ${x2-k} ${y2} ${x2} ${y2}`;}
+  else{const x1=a.left+a.width/2-R.left,y1=a.bottom-R.top,x2=b.left+b.width/2-R.left,y2=b.top-R.top-3,k=(y2-y1)/2;d=`M${x1} ${y1}C${x1} ${y1+k} ${x2} ${y2-k} ${x2} ${y2}`;}
+  const off=mode!=="all"&&c!=="n"&&c!==mode;
+  h+=`<path class="e e-${c}${off?" off":""}" d="${d}" marker-end="url(#ar-${c})"/>`;});
+ $("eg").innerHTML=h;
+}
+function dim(){fl.querySelectorAll(".nd").forEach(n=>{const m=n.dataset.m;n.classList.toggle("off",mode!=="all"&&m!=="n"&&m!==mode);n.setAttribute("aria-pressed",n.dataset.id===sel);});route();}
+function detail(){
+ const n=ND.find(x=>x[0]===sel),d=n[6];
+ $("cpDt").innerHTML=`<h4>${n[3]}</h4><dl><div><dt>Qué es</dt><dd>${d.q}</dd></div><div><dt>Por qué está</dt><dd>${d.p}</dd></div><div><dt>Pieza que lo acompaña</dt><dd>${d.i}</dd></div><div><dt>Qué medimos</dt><dd>${d.m}</dd></div><div class="pd"><dt>Por definir</dt><dd>${d.x}</dd></div></dl>`;
+}
+fl.addEventListener("click",e=>{const b=e.target.closest(".nd");if(!b)return;sel=b.dataset.id;dim();detail();});
+$("cpF").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;$("cpF").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ if(mode!=="all"){const cur=ND.find(x=>x[0]===sel);if(cur[1]!=="n"&&cur[1]!==mode)sel=mode+"1";}
+ dim();detail();});
+new ResizeObserver(route).observe(fl);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(route);
+// fases
+const tl=$("cpTl");
+tl.innerHTML=PH.map(p=>`<button type="button" data-i="${p[0]}" style="--c:${p[5]};flex-grow:${Math.max(p[3],5)}" aria-pressed="false"><b>${p[1]}</b><span>${p[2]}</span></button>`).join("");
+function ph(id){const p=PH.find(x=>x[0]===id);tl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.i===id));
+ $("cpPh").innerHTML=`<span class="cp-tag" style="--c:${p[5]}">Empuja: ${p[4]}</span><b>${p[1]} · ${p[2]}.</b> ${p[6]}`;}
+tl.addEventListener("click",e=>{const b=e.target.closest("button");if(b)ph(b.dataset.i);});
+// simulador
+const cop=v=>"$"+v.toLocaleString("es-CO");
+function sim(){const v=+$("sr").value,vis=$("sb").checked;$("sc").disabled=!vis;if(!vis)$("sc").checked=false;
+ const a=v>=100000?Math.min(10,1+Math.floor((v-100000)/500000)):0,b=vis?1+($("sc").checked?1:0):0;
+ $("sv").textContent=v?cop(v):"ninguno";$("so1").textContent=a;$("so2").textContent=b;$("so3").textContent=a+b;}
+["sr","sb","sc"].forEach(i=>$(i).addEventListener("input",sim));
+ph("nav");sel="entry";dim();detail();sim();
+}
+// Comentarios (API del sitio + Upstash)
+(()=>{
+ const SALA="crusso-diciembre-2026",API="/api/comentarios";
+ const NAMES={lampara:"Historia lámpara"};P.forEach(p=>NAMES[p.d]=p.dia);
+ const boxes=[...document.querySelectorAll(".cm")];
+ const ls={get:k=>{try{return localStorage.getItem(k)||""}catch(_){return ""}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}};
+ let items=[],admin=false,fail=false;
+ const H=()=>{const h={"Content-Type":"application/json"},c=ls.get("rv-clave");if(c)h["x-clave"]=c;return h};
+ const load=async()=>{try{const r=await fetch(API+"?sala="+SALA,{headers:H(),cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();items=j.items;admin=j.admin;fail=false;}catch(_){fail=true;}draw();};
+ const focusIn=b=>{const t=b.querySelector("textarea");return t&&(document.activeElement===t||t.value)};
+ const draw=()=>{
+  const t=document.getElementById("cTot");if(t)t.textContent=items.length;
+  boxes.forEach(b=>{
+   if(focusIn(b))return;
+   const k=b.dataset.day,mine=items.filter(d=>String(d.d)===k);
+   b.replaceChildren();
+   const h=document.createElement("h3");h.textContent="Comentarios ";const em=document.createElement("em");em.textContent="("+mine.length+")";h.append(em);b.append(h);
+   if(fail&&!items.length){const p=document.createElement("p");p.className="msg";p.textContent="No se pudieron cargar los comentarios. Recarga la página en un momento.";b.append(p);}
+   else if(!mine.length){const p=document.createElement("p");p.className="empty";p.textContent="Aún no hay comentarios en esta pieza.";b.append(p);}
+   else{const ul=document.createElement("ul");mine.forEach(x=>{const li=document.createElement("li");if(x.done)li.className="done";
+    const w=document.createElement("div");w.className="who";const bn=document.createElement("b");bn.textContent=x.nm||"Alguien";const tm=document.createElement("span");tm.textContent=new Date(x.ts).toLocaleString("es-CO",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});w.append(bn,tm);if(x.done){const e=document.createElement("span");e.textContent="· resuelto";w.append(e);}
+    const p=document.createElement("p");p.className="tx";p.textContent=x.text;li.append(w,p);
+    if(admin){const a=document.createElement("div");a.className="acts";
+     const r=document.createElement("button");r.type="button";r.textContent=x.done?"Reabrir":"Marcar resuelto";r.onclick=async()=>{await fetch(API,{method:"PATCH",headers:H(),body:JSON.stringify({sala:SALA,id:x.id,done:!x.done})}).catch(()=>{});load();};
+     const del=document.createElement("button");del.type="button";del.textContent="Borrar";del.onclick=async()=>{if(del.dataset.s){await fetch(API,{method:"DELETE",headers:H(),body:JSON.stringify({sala:SALA,id:x.id})}).catch(()=>{});load();}else{del.dataset.s=1;del.textContent="¿Seguro? Toca otra vez";}};
+     a.append(r,del);li.append(a);}
+    ul.append(li);});b.append(ul);}
+   const f=document.createElement("form");
+   const nm=document.createElement("input");nm.type="text";nm.placeholder="Tu nombre";nm.maxLength=60;nm.value=ls.get("rv-nombre");nm.setAttribute("aria-label","Tu nombre");nm.style.cssText="font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%";
+   const ta=document.createElement("textarea");ta.placeholder="Escribe tu comentario sobre "+(NAMES[k]||"esta pieza");ta.maxLength=2000;ta.setAttribute("aria-label","Comentario");
+   const hp=document.createElement("input");hp.type="text";hp.name="web";hp.tabIndex=-1;hp.autocomplete="off";hp.style.cssText="position:absolute;left:-9999px;opacity:0";hp.setAttribute("aria-hidden","true");
+   const row=document.createElement("div");row.className="row";const bt=document.createElement("button");bt.className="copy";bt.type="submit";bt.textContent="Comentar";const ms=document.createElement("span");ms.className="msg";row.append(bt,ms);f.append(nm,ta,hp,row);
+   f.onsubmit=async e=>{e.preventDefault();const v=ta.value.trim(),n=nm.value.trim();if(!n){ms.textContent="Escribe tu nombre.";nm.focus();return;}if(!v)return;bt.disabled=true;ms.textContent="";
+    try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sala:SALA,d:k,text:v,nm:n,web:hp.value})});if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.error||"")}ls.set("rv-nombre",n);ta.value="";await load();}
+    catch(err){ms.textContent=err.message&&err.message.includes("demasiados")?err.message:"No se pudo guardar. Intenta de nuevo.";}
+    bt.disabled=false;};
+   b.append(f);});
+ };
+ // acceso de Relevvo (resolver / borrar)
+ const foot=document.querySelector("footer");
+ if(foot){const a=document.createElement("button");a.type="button";a.textContent=admin?"Relevvo ✓":"Soy Relevvo";a.style.cssText="all:unset;cursor:pointer;text-decoration:underline;margin-left:10px";a.onclick=()=>{const c=window.prompt?window.prompt("Clave de Relevvo"):"";if(c){ls.set("rv-clave",c);load();}};foot.append(a);}
+ boxes.forEach(b=>{b.innerHTML='<p class="empty">Cargando comentarios…</p>'});
+ load();setInterval(()=>{if(!document.hidden)load()},30000);
+})();
+}
+</script>
+</body></html>
