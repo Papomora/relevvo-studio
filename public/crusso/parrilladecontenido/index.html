@@ -201,6 +201,20 @@ img{max-width:100%}html{-webkit-text-size-adjust:100%}.cp{scroll-margin-top:64px
 .jc .tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .jc .tg span{font:600 12px Inter,sans-serif;border-radius:99px;padding:2px 10px;background:var(--bg);border:1px solid var(--line)}
 .cp-f .legend{margin-left:auto}
+.jcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0 0 18px}
+.jcal .wd{font-size:12px;color:var(--mute);text-align:center}
+.jd{position:relative;aspect-ratio:5/4;border-radius:10px;background:var(--soft);padding:6px 7px;overflow:hidden;color:inherit;text-decoration:none;display:block;min-height:0}
+.jd.empty{background:transparent}
+.jd .n{font:800 clamp(12px,1.5vw,16px)/1 Montserrat,sans-serif;color:var(--mute)}
+.jd.has{background:var(--bg);border:1.5px solid var(--line);cursor:pointer;transition:transform .15s,opacity .2s}
+.jd.has:hover{transform:translateY(-2px)}
+.jd.has .n{color:var(--ink)}
+.jd .t{display:block;margin-top:4px;font-size:12px;line-height:1.2;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.jd .k{position:absolute;left:0;right:0;bottom:0;height:5px}
+.jd.off{opacity:.25}
+@media(max-width:700px){.jd .t{display:none}.jd{aspect-ratio:1/1;padding:5px}.jcal{gap:3px}}
+.jc{scroll-margin-top:90px}
+.jc.flash{outline:3px solid var(--ink);outline-offset:2px}
 </style></head><body>
 
 <div class="band"><div class="wrap">
@@ -268,14 +282,17 @@ img{max-width:100%}html{-webkit-text-size-adjust:100%}.cp{scroll-margin-top:64px
     <p class="msg" style="margin:0;font-size:13px;color:var(--mute)">Propuesta: 1 opción desde $100.000 y 1 más por cada $500.000 adicionales, hasta 10. El 10% es para quien se registra, compre o no un bono.</p>
   </div>
 
-  <h2 style="margin-top:44px" id="enero">Enero 2027 · piezas orgánicas propuestas</h2>
-  <p class="draft">Ideas de contenido para sumar a la parrilla de diciembre. Cada una empuja un camino y usa los mismos colores de arriba. Los textos y las imágenes se definen cuando se aprueben. El lunes 11 de enero es festivo.</p>
+  <h2 style="margin-top:44px" id="enero">Enero 2027 · 12 piezas orgánicas propuestas</h2>
+  <p class="draft">Ideas para sumar a la parrilla de diciembre, repartidas del 1 al 31 de enero. Incluyen sillas y regreso a clases, y las de la campaña van hasta el 20. Las tiendas cierran el 1 y el 2 de enero y el lunes 11 es festivo. Toca un día del calendario para ir a su pieza.</p>
   <div class="cp-f" id="jF" role="group" aria-label="Filtrar piezas de enero">
     <button data-c="all" aria-pressed="true">Todas</button>
     <button data-c="a" aria-pressed="false">Camino A</button>
     <button data-c="b" aria-pressed="false">Camino B</button>
+    <button data-c="silla" aria-pressed="false">Sillas</button>
+    <button data-c="clases" aria-pressed="false">Regreso a clases</button>
     <span class="legend"><span><i class="k-venta"></i>Venta</span><span><i class="k-consideracion"></i>Consideración</span><span><i class="k-alcance"></i>Alcance</span></span>
   </div>
+  <div class="jcal" id="jcal" role="group" aria-label="Calendario de enero 2027"></div>
   <div class="jg" id="jg"></div>
   <div class="cm" data-day="campana" style="margin-top:22px"></div>
 </div></div>
@@ -318,7 +335,7 @@ const LAMP=[10,12,14,16,18,20,22,24,26,28],LINK="https://crusso.com.co/collectio
 const PROG={14:"Lun 14 dic · 9:15 a. m.",18:"Vie 18 dic · post 9:40 a. m. · historia 9:55 a. m.",21:"Lun 21 dic · 10:00 a. m. (reel con portada)",22:"Mar 22 dic · carrusel 9:20 a. m. · historia 9:35 a. m.",24:"Jue 24 dic · post 9:00 a. m. · historia 9:10 a. m.",30:"Mié 30 dic · post 9:45 a. m. · historia 10:00 a. m."};
 const RL={venta:"Venta",consideracion:"Consideración",alcance:"Alcance"},CL={venta:"var(--red)",consideracion:"var(--green)",alcance:"#8a918d"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const src=id=>`img/${id.replace(":","-")}.jpg?v=42`;
+const src=id=>`/crusso/parrilladecontenido/img/${id.replace(":","-")}.jpg?v=42`;
 const img=(id,lazy=1)=>`<img alt="" ${lazy?'loading="lazy"':''} src="${src(id)}">`;
 const by={};P.forEach(p=>by[p.d]=p);
 const pend=P.filter(p=>!p.ok).length;
@@ -444,24 +461,32 @@ function sim(){const v=+$("sr").value;
 ["sr","sb"].forEach(i=>$(i).addEventListener("input",sim));
 // enero
 const J=[
- ["Dom 3 ene","Story","Ya abrimos de nuevo","Bienvenida del año y primer aviso: sigue y regístrate para el 10% en Gran Estación.","a","alcance"],
- ["Mar 5 ene","Carrusel de 5","5 señales de que tu silla ya no te sirve","Contenido útil para el regreso a la oficina. Cierra invitando a seguir y registrarse.","a","consideracion"],
- ["Jue 7 ene","Reel","Por qué rifamos una S100","Presenta la silla S100 y el premio de $1.700.000. Muestra cómo se entra con un bono.","b","venta"],
- ["Vie 8 ene","Post","Dos caminos para llegar a Gran Estación","Infografía simple: A, seguir y registrarse; B, comprar un bono. Fija la idea de los dos caminos.","ab","alcance"],
- ["Dom 10 ene","3 stories","Prueba la S100 en la tienda","Stories con preguntas de la comunidad sobre la silla, respondidas por el equipo.","b","consideracion"],
- ["Mar 12 ene","Carrusel de 5","Qué hace ergonómica a una silla","Altura, lumbar, brazos y malla explicados con la S100. Cierra con la rifa.","b","consideracion"],
- ["Jue 14 ene","Reel","Pronto en Gran Estación","Teaser de la apertura. Se publica cuando haya fecha confirmada.","a","alcance",1],
- ["Vie 15 ene","Carrusel de 5","Quedan 5 días: así suman tus opciones","Tabla de opciones de la rifa y recordatorio del bono desde $100.000.","b","venta"],
- ["Sáb 16 ene","Story","Regístrate y llévate el 10%","Recordatorio del camino A, con el enlace al formulario.","a","venta"],
- ["Dom 17 ene","Reel","La voz de quienes ya compraron","Testimonios reales de clientes, con su permiso. Falta reunir el material.","ab","consideracion",1],
- ["Lun 18 ene","Stories","Cuenta regresiva y repost","Cuenta regresiva y repost de quienes ya participan, con su permiso.","b","venta"],
- ["Mar 19 ene","Carrusel de 3","Última llamada","Hoy cierra la compra de bonos para entrar a la rifa y el registro para el 10%.","ab","venta"],
- ["Mié 20 ene","Live","Sorteo de la S100","Sorteo en vivo en Gran Estación. Fecha y lugar por confirmar con la apertura.","ab","alcance",1],
- ["Jue 21 ene","Post y reel","Anuncio de la ganadora","Entrega de la silla o fecha de entrega, filmada con permiso.","ab","alcance",1]
+ ["Vie 1 ene","Post","Feliz 2027","Saludo de año nuevo con una invitación: sigue a @tiendacrusso y regístrate para el 10% al abrir Gran Estación.","a","alcance",0,""],
+ ["Mar 5 ene","Carrusel de 5","5 señales de que tu silla ya no te sirve","Contenido útil sobre dolor de espalda y postura, con las sillas de la marca como salida. Cierra invitando a seguir y registrarse.","a","consideracion",0,"silla"],
+ ["Jue 7 ene","Reel","Por qué rifamos una S100","Presenta la silla S100 y el premio de $1.700.000. Muestra cómo se entra con un bono.","b","venta",0,"silla"],
+ ["Sáb 9 ene","Carrusel de 5","Qué hace ergonómica a la S100","Altura, lumbar, brazos y malla explicados sobre la S100. Cierra con la rifa.","b","consideracion",0,"silla"],
+ ["Mar 12 ene","Post","Dos caminos para llegar a Gran Estación","Infografía simple: A, seguir y registrarse; B, comprar un bono. Fija la idea de los dos caminos.","ab","alcance",0,""],
+ ["Jue 14 ene","Carrusel de 5","Regreso a clases: cómo sentarte para estudiar","Altura de la silla, pies apoyados y pantalla a la altura de los ojos, para quien vuelve a estudiar.","ab","consideracion",0,"clases"],
+ ["Vie 15 ene","Carrusel de 5","Quedan 5 días: así suman tus opciones","Tabla de opciones de la rifa y recordatorio del bono desde $100.000.","b","venta",0,""],
+ ["Dom 17 ene","Reel","Tu escritorio de regreso a clases en 3 pasos","Silla, pantalla y luz en tres pasos rápidos. Una pieza para guardar y compartir.","ab","alcance",0,"clases"],
+ ["Mar 19 ene","Carrusel de 3","Última llamada","Hoy cierra la compra de bonos para entrar a la rifa y el registro para el 10%.","ab","venta",0,""],
+ ["Mié 20 ene","Live","Sorteo de la S100","Sorteo en vivo en Gran Estación. Fecha y lugar por confirmar con la apertura.","ab","alcance",1,"silla"],
+ ["Jue 21 ene","Post y reel","Anuncio de la ganadora","Entrega de la silla o fecha de entrega, filmada con permiso.","ab","alcance",1,""],
+ ["Jue 28 ene","Reel","Star, Libernova o Ballet: cuál es la tuya","Las sillas de la marca frente a frente: malla, reclinable y la Ballet roja. Cierra enero con producto.","m","venta",0,"silla"]
 ];
-const TG={a:"Camino A",b:"Camino B",ab:"Los dos caminos"};
-function jr(c){$("jg").innerHTML=J.filter(j=>c==="all"||j[4].includes(c)).map(j=>`<article class="jc"><i class="k k-${j[5]}"></i><div class="dt">${j[0]} · ${j[1]}</div><h4>${j[2]}</h4><p>${j[3]}</p><div class="tg"><span>${TG[j[4]]}</span>${j[6]?"<span>Por confirmar</span>":""}</div></article>`).join("");}
+const TG={a:"Camino A",b:"Camino B",ab:"Los dos caminos",m:"Producto"},TH={silla:"Sillas",clases:"Regreso a clases"},num=j=>+j[0].match(/\d+/)[0];
+const byDay={};J.forEach(j=>byDay[num(j)]=j);
+const WD=["L","M","M","J","V","S","D"];
+let jc=WD.map(w=>`<div class="wd">${w}</div>`).join("");
+for(let i=0;i<4;i++)jc+='<div class="jd empty"></div>';
+for(let d=1;d<=31;d++){const j=byDay[d];jc+=j?`<a class="jd has" href="#j${d}" data-d="${d}"><span class="n">${d}</span><span class="t">${j[2]}</span><i class="k k-${j[5]}"></i></a>`:`<div class="jd"><span class="n">${d}</span></div>`;}
+$("jcal").innerHTML=jc;
+const hit=c=>j=>c==="all"||(c==="silla"||c==="clases"?j[7]===c:j[4].includes(c));
+function jr(c){const ok=hit(c);
+ $("jg").innerHTML=J.filter(ok).map(j=>`<article class="jc" id="j${num(j)}"><i class="k k-${j[5]}"></i><div class="dt">${j[0]} · ${j[1]}</div><h4>${j[2]}</h4><p>${j[3]}</p><div class="tg"><span>${TG[j[4]]}</span>${j[7]?`<span>${TH[j[7]]}</span>`:""}${j[6]?"<span>Por confirmar</span>":""}</div></article>`).join("");
+ $("jcal").querySelectorAll(".jd.has").forEach(a=>a.classList.toggle("off",!ok(byDay[+a.dataset.d])));}
 $("jF").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("jF").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));jr(b.dataset.c);});
+$("jcal").addEventListener("click",e=>{const a=e.target.closest("a.jd");if(!a)return;e.preventDefault();let t=$("j"+a.dataset.d);if(!t){$("jF").querySelector("[data-c=all]").click();t=$("j"+a.dataset.d);}if(t){t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});t.classList.add("flash");setTimeout(()=>t.classList.remove("flash"),1400);}});
 ph("nav");sel="entry";dim();detail();sim();jr("all");
 }
 // Comentarios (API del sitio + Upstash)
